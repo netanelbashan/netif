@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal, SectionTitle } from "@/components/site/Reveal";
 import { CtaBand } from "@/components/site/CtaBand";
+import { projects } from "@/lib/projects";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
@@ -16,10 +17,6 @@ export const Route = createFileRoute("/work")({
   component: Work,
 });
 
-const projects = [
-  { name: "נייחא — צימרים בכפר ורדים", type: "אתר תדמית לצימרים", url: "https://nayha.lovable.app/", img: "/images/work/nayha.jpg" },
-  { name: "תפארת בשן צילום", type: "אתר לצלמת משפחה", url: "https://tiferetbashan.lovable.app/", img: "/images/work/tiferetbashan.jpg" },
-];
 
 const concepts = [
   { tag: "מסעדה / בית קפה", title: "אווירה חמה ותפריט מזמין", bg: "from-primary/80 to-accent", dark: false },

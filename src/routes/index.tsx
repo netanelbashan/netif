@@ -3,6 +3,7 @@ import { ArrowLeft, Sparkles, HeartHandshake, Zap, Smartphone, MessageCircle } f
 import { Reveal, SectionTitle } from "@/components/site/Reveal";
 import { CtaBand } from "@/components/site/CtaBand";
 import { whatsappLink } from "@/lib/site";
+import { projects } from "@/lib/projects";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,6 +71,34 @@ function Index() {
               <p className="font-display text-2xl font-bold text-primary">מהיר ⚡</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="relative -mt-12 px-5 pb-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-8 md:grid-cols-2">
+            {projects.map((p, i) => (
+              <Reveal key={p.url} delay={i * 150}>
+                <a href={p.url} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-3xl border bg-card shadow-elegant transition-all duration-500 hover:-translate-y-2 hover:shadow-glow">
+                  <div className="bg-secondary p-3">
+                    <div className="mb-2 flex gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-border" /><span className="h-2.5 w-2.5 rounded-full bg-border" /><span className="h-2.5 w-2.5 rounded-full bg-border" /></div>
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+                      <img src={p.img} alt={`תצוגה של האתר ${p.name}`} className="h-full w-full object-cover object-top transition-transform duration-[1200ms] group-hover:scale-105" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                      <span className="absolute bottom-4 right-4 translate-y-3 rounded-full bg-card px-5 py-2 text-sm font-bold text-primary opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">לצפייה באתר ←</span>
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <span className="text-xs font-bold text-primary">{p.type}</span>
+                    <h3 className="mt-1 text-xl font-bold">{p.name}</h3>
+                  </div>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={300} className="mt-10 text-center">
+            <Link to="/work" className="inline-flex items-center gap-2 font-bold text-primary">לכל העבודות <ArrowLeft className="h-4 w-4" /></Link>
+          </Reveal>
         </div>
       </section>
 
