@@ -16,6 +16,11 @@ export const Route = createFileRoute("/work")({
   component: Work,
 });
 
+const projects = [
+  { name: "נייחא — צימרים בכפר ורדים", type: "אתר תדמית לצימרים", url: "https://nayha.lovable.app/", img: "/images/work/nayha.jpg" },
+  { name: "תפארת בשן צילום", type: "אתר לצלמת משפחה", url: "https://tiferetbashan.lovable.app/", img: "/images/work/tiferetbashan.jpg" },
+];
+
 const concepts = [
   { tag: "מסעדה / בית קפה", title: "אווירה חמה ותפריט מזמין", bg: "from-primary/80 to-accent", dark: false },
   { tag: "קליניקה / מטפלים", title: "רוגע, אמון ותיאום תורים", bg: "from-ink-muted/50 to-secondary", dark: false },
@@ -29,7 +34,29 @@ function Work() {
   return (
     <div className="pt-32">
       <section className="px-5 pb-8">
-        <SectionTitle eyebrow="העבודות שלנו" title="סגנונות שאנחנו יודעים לבנות" text="אלה קונספטים לדוגמה שממחישים את סגנון ואיכות העבודה. עבודות לקוחות יתווספו בקרוב." />
+        <SectionTitle eyebrow="העבודות שלנו" title="סגנונות שאנחנו יודעים לבנות" text="אתרים שבנינו, וקונספטים שממחישים את הסגנונות שאנחנו יודעים ליצור." />
+        <div className="mx-auto mb-20 grid max-w-6xl gap-8 md:grid-cols-2">
+          {projects.map((p, i) => (
+            <Reveal key={p.url} delay={i * 120}>
+              <a href={p.url} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-3xl border bg-card transition-all hover:-translate-y-1 hover:shadow-elegant">
+                <div className="bg-secondary p-3">
+                  <div className="mb-2 flex gap-1.5"><span className="h-2 w-2 rounded-full bg-border" /><span className="h-2 w-2 rounded-full bg-border" /><span className="h-2 w-2 rounded-full bg-border" /></div>
+                  <div className="aspect-[4/3] overflow-hidden rounded-lg">
+                    <img src={p.img} alt={`תצוגה של האתר ${p.name}`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                </div>
+                <div className="flex items-center justify-between p-6">
+                  <div>
+                    <span className="text-xs font-bold text-primary">{p.type}</span>
+                    <h3 className="mt-1 text-xl font-bold">{p.name}</h3>
+                  </div>
+                  <span className="text-sm font-bold text-primary">לצפייה באתר ←</span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+        <h3 className="mb-8 text-center text-2xl font-bold">קונספטים לדוגמה</h3>
         <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {concepts.map((c, i) => (
             <Reveal key={c.tag} delay={(i % 3) * 100}>

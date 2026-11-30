@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+# AGENTS
+- Business contact details (name, WhatsApp, phone, email) live in src/lib/site.ts so they change in one place.
+- Contact form inserts directly into contact_submissions via an anon insert-only RLS policy; nobody anonymous can read it.
