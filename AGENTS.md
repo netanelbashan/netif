@@ -30,4 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 # AGENTS
 - Business contact details (name, WhatsApp, phone, email) live in src/lib/site.ts so they change in one place.
+- Featured client projects share src/lib/projects.ts across home and work pages so additions stay consistent.
 - Contact form inserts directly into contact_submissions via an anon insert-only RLS policy; nobody anonymous can read it.
