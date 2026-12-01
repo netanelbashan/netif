@@ -83,9 +83,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "סטודיו נובה – בניית אתרים לעסקים" },
-      { name: "description", content: "בניית אתרים מקצועיים, מהירים ומותאמים למובייל לעסקים קטנים ובינוניים בישראל." },
+      {
+        name: "description",
+        content: "בניית אתרים מקצועיים, מהירים ומותאמים למובייל לעסקים קטנים ובינוניים בישראל.",
+      },
       { property: "og:title", content: "סטודיו נובה – בניית אתרים לעסקים" },
-      { property: "og:description", content: "בניית אתרים מקצועיים לעסקים קטנים ובינוניים בישראל." },
+      {
+        property: "og:description",
+        content: "בניית אתרים מקצועיים לעסקים קטנים ובינוניים בישראל.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -97,7 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Rubik:wght@500;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -126,8 +135,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a className="skip-link" href="#main-content">
+        מעבר לתוכן הראשי
+      </a>
       <Header />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />

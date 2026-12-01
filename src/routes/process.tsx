@@ -1,14 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Reveal, SectionTitle } from "@/components/site/Reveal";
+import { Reveal } from "@/components/site/Reveal";
 import { CtaBand } from "@/components/site/CtaBand";
 
 export const Route = createFileRoute("/process")({
   head: () => ({
     meta: [
       { title: "תהליך העבודה – מייעוץ ועד השקה | סטודיו נובה" },
-      { name: "description", content: "חמישה שלבים ברורים לבניית האתר שלכם: ייעוץ, תכנון, עיצוב, פיתוח והשקה." },
+      {
+        name: "description",
+        content: "חמישה שלבים ברורים לבניית האתר שלכם: ייעוץ, תכנון, עיצוב, פיתוח והשקה.",
+      },
       { property: "og:title", content: "תהליך העבודה – מייעוץ ועד השקה | סטודיו נובה" },
-      { property: "og:description", content: "חמישה שלבים ברורים לבניית האתר שלכם: ייעוץ, תכנון, עיצוב, פיתוח והשקה." },
+      {
+        property: "og:description",
+        content: "חמישה שלבים ברורים לבניית האתר שלכם: ייעוץ, תכנון, עיצוב, פיתוח והשקה.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -26,25 +32,30 @@ const steps = [
 
 function Process() {
   return (
-    <div className="pt-32">
-      <section className="px-5 pb-8">
-        <SectionTitle eyebrow="תהליך העבודה" title="פשוט, שקוף ומהיר" text="אתם תמיד יודעים איפה אנחנו עומדים ומה השלב הבא." />
-        <ol className="relative mx-auto max-w-3xl">
-          <div className="absolute bottom-6 right-7 top-6 w-px bg-border" />
-          {steps.map((s, i) => (
-            <Reveal key={s.t} delay={i * 80}>
-              <li className="relative mb-6 flex gap-6">
-                <span className="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-primary font-display text-xl font-bold text-primary-foreground shadow-glow">{i + 1}</span>
-                <div className="flex-1 rounded-2xl border bg-card p-6">
-                  <h3 className="text-xl font-bold">{s.t}</h3>
-                  <p className="mt-2 text-muted-foreground">{s.d}</p>
+    <>
+      <section className="page-intro">
+        <Reveal className="page-heading">
+          <span className="section-eyebrow">תהליך העבודה</span>
+          <h1>פשוט, שקוף ומהיר</h1>
+          <p>אתם תמיד יודעים איפה אנחנו עומדים ומה השלב הבא.</p>
+        </Reveal>
+      </section>
+      <section className="page-content">
+        <ol className="process-list">
+          {steps.map((step, index) => (
+            <li key={step.t} className="process-step">
+              <span className="process-number">{index + 1}</span>
+              <Reveal delay={index * 70}>
+                <div className="process-copy">
+                  <h2>{step.t}</h2>
+                  <p>{step.d}</p>
                 </div>
-              </li>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </section>
       <CtaBand />
-    </div>
+    </>
   );
 }
