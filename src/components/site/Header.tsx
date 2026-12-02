@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { BrandMark } from "@/components/site/BrandMark";
 import { SITE } from "@/lib/site";
 
 const links = [
@@ -20,7 +21,7 @@ export function Header() {
           className="site-brand flex items-center font-display font-bold"
           onClick={() => setOpen(false)}
         >
-          <span className="site-brand-mark font-display">נ</span>
+          <BrandMark className="site-brand-mark" />
           {SITE.name}
         </Link>
         <nav aria-label="ניווט ראשי" className="site-nav hidden items-center md:flex">
@@ -72,7 +73,16 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner flex flex-col items-center justify-between gap-4 text-sm md:flex-row">
-        <p className="font-display text-lg font-bold text-ink-foreground">{SITE.name}</p>
+        <Link
+          to="/"
+          className="site-footer-brand font-display text-lg font-bold text-ink-foreground"
+        >
+          <BrandMark className="site-brand-mark" />
+          <span className="site-footer-wordmark">
+            <span>{SITE.name}</span>
+            <span>{SITE.tagline}</span>
+          </span>
+        </Link>
         <p>
           <a dir="ltr" href={`tel:${SITE.phoneDisplay.replaceAll("-", "")}`}>
             {SITE.phoneDisplay}

@@ -7,13 +7,13 @@ import { projects } from "@/lib/projects";
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "עבודות לדוגמה – סגנונות עיצוב | סטודיו נובה" },
+      { title: "העבודות שלנו – ביתא" },
       {
         name: "description",
         content:
           "אתרים שבנינו לצד קונספטים שממחישים סגנונות לעסקים, מסעדות, קליניקות, חנויות ונותני שירות.",
       },
-      { property: "og:title", content: "עבודות לדוגמה – סגנונות עיצוב | סטודיו נובה" },
+      { property: "og:title", content: "העבודות שלנו – ביתא" },
       {
         property: "og:description",
         content:

@@ -1,5 +1,6 @@
 export const SITE = {
-  name: "סטודיו נובה",
+  name: "ביתא",
+  tagline: "הבית של העסק שלך בדיגיטל",
   // Placeholder number – replace with the real WhatsApp number (international format, digits only)
   whatsapp: "972500000000",
   phoneDisplay: "050-000-0000",

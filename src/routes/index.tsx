@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpLeft, MessageCircle } from "lucide-react";
 import type { PointerEvent } from "react";
+import { BrandMark } from "@/components/site/BrandMark";
 import { CtaBand } from "@/components/site/CtaBand";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -10,17 +11,16 @@ import { whatsappLink } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "סטודיו נובה – האתר הבא של העסק שלך מתחיל כאן" },
+      { title: "ביתא – הבית של העסק שלך בדיגיטל" },
       {
         name: "description",
         content:
-          "אתרים יפים, מהירים וממירים לעסקים קטנים ובינוניים בישראל. שיחת ייעוץ ראשונה ללא עלות.",
+          "ביתא הוא בית לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי. הבית הדיגיטלי הייחודי של העסק שלך.",
       },
-      { property: "og:title", content: "סטודיו נובה – האתר הבא של העסק שלך מתחיל כאן" },
+      { property: "og:title", content: "ביתא – הבית של העסק שלך בדיגיטל" },
       {
         property: "og:description",
-        content:
-          "אתרים יפים, מהירים וממירים לעסקים קטנים ובינוניים בישראל. שיחת ייעוץ ראשונה ללא עלות.",
+        content: "ביתא הוא בית לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -72,17 +72,17 @@ function Index() {
       <section className="home-hero">
         <div className="home-hero-inner">
           <div className="home-hero-copy">
-            <span className="home-kicker animate-rise">בניית אתרים לעסקים בישראל</span>
+            <span className="home-kicker animate-rise">עיצוב ובניית אתרים, עם יחס אישי</span>
             <h1 className="home-title animate-rise" style={{ animationDelay: "90ms" }}>
-              האתר הבא של העסק שלך <em>מתחיל כאן</em>
+              הבית של העסק שלך <em>בדיגיטל</em>
             </h1>
             <p className="home-copy animate-rise" style={{ animationDelay: "180ms" }}>
-              אנחנו בונים אתרים יפים, מהירים ומקצועיים שהופכים מבקרים ללקוחות — מותאמים בדיוק לעסק
-              שלכם.
+              אנחנו משפחה של אנשי עיצוב וטכנולוגיה, שיוצרים לכל עסק בית דיגיטלי ייחודי, מעוצב בקפידה
+              ומותאם בדיוק עבורו.
             </p>
             <div className="home-actions animate-rise" style={{ animationDelay: "270ms" }}>
               <Link to="/contact" className="button-primary">
-                לשיחת ייעוץ חינם <ArrowLeft className="h-5 w-5" />
+                בואו נבנה משהו משלכם <ArrowLeft className="h-5 w-5" />
               </Link>
               <a href={whatsappLink()} target="_blank" rel="noreferrer" className="button-quiet">
                 <MessageCircle className="h-5 w-5" /> וואטסאפ
@@ -102,12 +102,14 @@ function Index() {
         >
           <div className="art-halo" />
           <div className="art-orbit" />
-          <div className="art-core" />
+          <div className="art-core">
+            <BrandMark className="art-brand-mark" />
+          </div>
           <span className="art-star art-star-one" />
           <span className="art-star art-star-two" />
           <span className="art-star art-star-three" />
           <p className="art-caption">
-            סטודיו נובה<span>עיצוב · תוכן · קוד</span>
+            ביתא<span>עיצוב · פיתוח · יחס אישי</span>
           </p>
         </div>
         <p className="home-hero-note">מדויקים לפרטים, מהירים לעסק</p>
@@ -159,7 +161,7 @@ function Index() {
       <section className="home-section home-links-section">
         <div className="section-shell">
           <Reveal className="section-heading">
-            <span className="section-eyebrow">סטודיו נובה</span>
+            <span className="section-eyebrow">נעים להכיר, אנחנו ביתא</span>
             <h2>מהרעיון הראשון ועד לאתר באוויר</h2>
             <p>פתרון דיגיטלי שמתאים למותג שלכם, לקהל שלכם ולמטרות של העסק.</p>
           </Reveal>

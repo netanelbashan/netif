@@ -6,13 +6,13 @@ import { CtaBand } from "@/components/site/CtaBand";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "שירותים – אתרי תדמית, דפי נחיתה וחנויות | סטודיו נובה" },
+      { title: "השירותים שלנו – ביתא" },
       {
         name: "description",
         content:
           "אתרי תדמית לעסקים, דפי נחיתה ממירים, תיקי עבודות וחנויות אונליין — בעיצוב מותאם אישית.",
       },
-      { property: "og:title", content: "שירותים – אתרי תדמית, דפי נחיתה וחנויות | סטודיו נובה" },
+      { property: "og:title", content: "השירותים שלנו – ביתא" },
       {
         property: "og:description",
         content:

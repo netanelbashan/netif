@@ -5,12 +5,12 @@ import { CtaBand } from "@/components/site/CtaBand";
 export const Route = createFileRoute("/process")({
   head: () => ({
     meta: [
-      { title: "תהליך העבודה – מייעוץ ועד השקה | סטודיו נובה" },
+      { title: "תהליך העבודה – ביתא" },
       {
         name: "description",
         content: "חמישה שלבים ברורים לבניית האתר שלכם: ייעוץ, תכנון, עיצוב, פיתוח והשקה.",
       },
-      { property: "og:title", content: "תהליך העבודה – מייעוץ ועד השקה | סטודיו נובה" },
+      { property: "og:title", content: "תהליך העבודה – ביתא" },
       {
         property: "og:description",
         content: "חמישה שלבים ברורים לבניית האתר שלכם: ייעוץ, תכנון, עיצוב, פיתוח והשקה.",

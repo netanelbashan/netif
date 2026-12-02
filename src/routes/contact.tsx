@@ -9,12 +9,12 @@ import { Reveal } from "@/components/site/Reveal";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "צור קשר – שיחת ייעוץ חינם | סטודיו נובה" },
+      { title: "בואו נדבר – ביתא" },
       {
         name: "description",
         content: "השאירו פרטים או שלחו הודעת וואטסאפ ונחזור אליכם לשיחת ייעוץ ללא עלות.",
       },
-      { property: "og:title", content: "צור קשר – שיחת ייעוץ חינם | סטודיו נובה" },
+      { property: "og:title", content: "בואו נדבר – ביתא" },
       {
         property: "og:description",
         content: "השאירו פרטים או שלחו הודעת וואטסאפ ונחזור אליכם לשיחת ייעוץ ללא עלות.",
