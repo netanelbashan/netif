@@ -1,5 +1,11 @@
 export const projects = [
   {
+    name: "Spirit of Jerusalem",
+    type: "אתר לחפצי זיכרון ותכשיטים",
+    url: "https://spirit-of-jerusalem.lovable.app",
+    img: "/images/work/spirit-of-jerusalem.jpg",
+  },
+  {
     name: "נייחא — צימרים בכפר ורדים",
     type: "אתר תדמית לצימרים",
     url: "https://nayha.lovable.app/",
