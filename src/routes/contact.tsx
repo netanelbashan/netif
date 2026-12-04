@@ -5,6 +5,7 @@ import { MessageCircle, Phone, Mail, CheckCircle2, Loader2 } from "lucide-react"
 import { supabase } from "@/integrations/supabase/client";
 import { SITE, whatsappLink } from "@/lib/site";
 import { Reveal } from "@/components/site/Reveal";
+import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -26,17 +27,31 @@ export const Route = createFileRoute("/contact")({
   component: Contact,
 });
 
-const schema = z.object({
-  name: z.string().trim().min(2, "נא להזין שם").max(100),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^[0-9+\-\s]{9,20}$/, "נא להזין מספר טלפון תקין"),
-  business_type: z.string().trim().min(2, "נא לציין סוג עסק").max(100),
-  details: z.string().trim().min(5, "ספרו לנו קצת על הפרויקט").max(2000),
-});
+const makeSchema = (t: (he: string, en: string) => string) =>
+  z.object({
+    name: z.string().trim().min(2, t("נא להזין שם", "Please enter your name")).max(100),
+    phone: z
+      .string()
+      .trim()
+      .regex(
+        /^[0-9+\-\s]{9,20}$/,
+        t("נא להזין מספר טלפון תקין", "Please enter a valid phone number"),
+      ),
+    business_type: z
+      .string()
+      .trim()
+      .min(2, t("נא לציין סוג עסק", "Please enter your business type"))
+      .max(100),
+    details: z
+      .string()
+      .trim()
+      .min(5, t("ספרו לנו קצת על הפרויקט", "Tell us a bit about the project"))
+      .max(2000),
+  });
 
 function Contact() {
+  const { t } = useLang();
+  const schema = makeSchema(t);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
@@ -76,20 +91,28 @@ function Contact() {
       <div className="contact-layout">
         <Reveal className="contact-copy">
           <div className="page-heading">
-            <span className="section-eyebrow">צור קשר</span>
-            <h1>בואו נבנה את האתר שלכם</h1>
+            <span className="section-eyebrow">{t("צור קשר", "Contact")}</span>
+            <h1>{t("בואו נבנה את האתר שלכם", "Let’s build your website")}</h1>
             <p>
-              השאירו פרטים ונחזור אליכם לשיחת ייעוץ ללא עלות. מעדיפים לדבר עכשיו? שלחו הודעה
-              בוואטסאפ.
+              {t(
+                "השאירו פרטים ונחזור אליכם לשיחת ייעוץ ללא עלות. מעדיפים לדבר עכשיו? שלחו הודעה בוואטסאפ.",
+                "Leave your details and we’ll get back to you for a free consultation. Prefer to talk now? Send us a WhatsApp message.",
+              )}
             </p>
           </div>
           <a
-            href={whatsappLink()}
+            href={whatsappLink(
+              t(
+                "היי, אשמח לשמוע על בניית אתר לעסק שלי",
+                "Hi, I’d love to hear about building a website for my business",
+              ),
+            )}
             target="_blank"
             rel="noreferrer"
             className="button-whatsapp mt-7"
           >
-            <MessageCircle className="h-5 w-5" /> שלחו הודעה בוואטסאפ
+            <MessageCircle className="h-5 w-5" />{" "}
+            {t("שלחו הודעה בוואטסאפ", "Message us on WhatsApp")}
           </a>
           <div className="contact-details">
             <a href={`tel:${SITE.phoneDisplay.replaceAll("-", "")}`}>
@@ -107,9 +130,11 @@ function Contact() {
           {status === "done" ? (
             <div className="contact-success" role="status" aria-live="polite">
               <CheckCircle2 className="h-16 w-16" />
-              <h2>תודה! הפרטים התקבלו</h2>
-              <p>נחזור אליכם בהקדם.</p>
-              <button onClick={() => setStatus("idle")}>שליחת פנייה נוספת</button>
+              <h2>{t("תודה! הפרטים התקבלו", "Thank you! We got your details")}</h2>
+              <p>{t("נחזור אליכם בהקדם.", "We’ll get back to you soon.")}</p>
+              <button onClick={() => setStatus("idle")}>
+                {t("שליחת פנייה נוספת", "Send another inquiry")}
+              </button>
             </div>
           ) : (
             <form
@@ -118,7 +143,7 @@ function Contact() {
               className="contact-form"
               aria-busy={status === "sending"}
             >
-              <Field id="name" label="שם מלא" error={errors["name"]}>
+              <Field id="name" label={t("שם מלא", "Full name")} error={errors["name"]}>
                 <input
                   id="name"
                   name="name"
@@ -129,7 +154,7 @@ function Contact() {
                   aria-describedby={errors["name"] ? "name-error" : undefined}
                 />
               </Field>
-              <Field id="phone" label="טלפון" error={errors["phone"]}>
+              <Field id="phone" label={t("טלפון", "Phone")} error={errors["phone"]}>
                 <input
                   id="phone"
                   name="phone"
@@ -142,24 +167,40 @@ function Contact() {
                   aria-describedby={errors["phone"] ? "phone-error" : undefined}
                 />
               </Field>
-              <Field id="business_type" label="סוג העסק" error={errors["business_type"]} wide>
+              <Field
+                id="business_type"
+                label={t("סוג העסק", "Business type")}
+                error={errors["business_type"]}
+                wide
+              >
                 <input
                   id="business_type"
                   name="business_type"
                   autoComplete="organization-title"
-                  placeholder="לדוגמה: קליניקה, מסעדה, חנות בגדים"
+                  placeholder={t(
+                    "לדוגמה: קליניקה, מסעדה, חנות בגדים",
+                    "e.g. clinic, restaurant, clothing store",
+                  )}
                   maxLength={100}
                   required
                   aria-invalid={Boolean(errors["business_type"])}
                   aria-describedby={errors["business_type"] ? "business_type-error" : undefined}
                 />
               </Field>
-              <Field id="details" label="פרטי הפרויקט" error={errors["details"]} wide>
+              <Field
+                id="details"
+                label={t("פרטי הפרויקט", "Project details")}
+                error={errors["details"]}
+                wide
+              >
                 <textarea
                   id="details"
                   name="details"
                   rows={5}
-                  placeholder="איזה אתר אתם צריכים? יש לכם אתר קיים?"
+                  placeholder={t(
+                    "איזה אתר אתם צריכים? יש לכם אתר קיים?",
+                    "What kind of site do you need? Do you have an existing one?",
+                  )}
                   maxLength={2000}
                   required
                   aria-invalid={Boolean(errors["details"])}
@@ -168,7 +209,10 @@ function Contact() {
               </Field>
               {status === "error" && (
                 <p className="contact-error" role="alert">
-                  משהו השתבש בשליחת הפרטים. נסו שוב או שלחו לנו וואטסאפ.
+                  {t(
+                    "משהו השתבש בשליחת הפרטים. נסו שוב או שלחו לנו וואטסאפ.",
+                    "Something went wrong sending your details. Try again or message us on WhatsApp.",
+                  )}
                 </p>
               )}
               <button
@@ -178,7 +222,7 @@ function Contact() {
                 {status === "sending" && (
                   <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
                 )}
-                {status === "sending" ? "שולחים…" : "שליחה"}
+                {status === "sending" ? t("שולחים…", "Sending…") : t("שליחה", "Send")}
               </button>
             </form>
           )}

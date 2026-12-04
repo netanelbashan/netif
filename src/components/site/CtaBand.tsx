@@ -1,16 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { useLang } from "@/lib/i18n";
 
 export function CtaBand() {
+  const { t } = useLang();
   return (
     <section className="cta-section">
       <Reveal className="cta-panel">
         <div>
-          <h2>מוכנים לאתר שעובד בשבילכם?</h2>
-          <p>שיחת ייעוץ ראשונה ללא עלות וללא התחייבות. נבין יחד מה העסק שלכם צריך.</p>
+          <h2>{t("מוכנים לאתר שעובד בשבילכם?", "Ready for a website that works for you?")}</h2>
+          <p>
+            {t(
+              "שיחת ייעוץ ראשונה ללא עלות וללא התחייבות. נבין יחד מה העסק שלכם צריך.",
+              "A free, no-commitment first consultation. Together we'll figure out what your business needs.",
+            )}
+          </p>
           <Link to="/contact" className="button-primary">
-            בואו נדבר <ArrowLeft className="h-5 w-5" />
+            {t("בואו נדבר", "Let's talk")} <ArrowLeft className="flip-ltr h-5 w-5" />
           </Link>
         </div>
       </Reveal>

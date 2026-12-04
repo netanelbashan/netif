@@ -3,6 +3,7 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { projects } from "@/lib/projects";
+import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/work")({
   head: () => ({
@@ -27,22 +28,64 @@ export const Route = createFileRoute("/work")({
 });
 
 const concepts = [
-  { className: "project-cafe", category: "מסעדה / בית קפה", title: "אווירה חמה ותפריט מזמין" },
-  { className: "project-clinic", category: "קליניקה / מטפלים", title: "רוגע, אמון ותיאום תורים" },
-  { className: "project-shop", category: "חנות אונליין", title: "מוצרים בפוקוס, קנייה בקליק" },
-  { className: "project-law", category: "משרד עורכי דין", title: "סמכות ומקצועיות בכל פיקסל" },
-  { className: "project-fitness", category: "סטודיו כושר", title: "אנרגיה שמניעה להירשם" },
-  { className: "project-build", category: "קבלן / שיפוצים", title: "עבודות לפני ואחרי שמוכרות" },
+  {
+    className: "project-cafe",
+    category: "מסעדה / בית קפה",
+    title: "אווירה חמה ותפריט מזמין",
+    categoryEn: "Restaurant / Café",
+    titleEn: "Warm vibe, inviting menu",
+  },
+  {
+    className: "project-clinic",
+    category: "קליניקה / מטפלים",
+    title: "רוגע, אמון ותיאום תורים",
+    categoryEn: "Clinic / Therapists",
+    titleEn: "Calm, trust and easy booking",
+  },
+  {
+    className: "project-shop",
+    category: "חנות אונליין",
+    title: "מוצרים בפוקוס, קנייה בקליק",
+    categoryEn: "Online store",
+    titleEn: "Products in focus, one-click buying",
+  },
+  {
+    className: "project-law",
+    category: "משרד עורכי דין",
+    title: "סמכות ומקצועיות בכל פיקסל",
+    categoryEn: "Law firm",
+    titleEn: "Authority in every pixel",
+  },
+  {
+    className: "project-fitness",
+    category: "סטודיו כושר",
+    title: "אנרגיה שמניעה להירשם",
+    categoryEn: "Fitness studio",
+    titleEn: "Energy that drives sign-ups",
+  },
+  {
+    className: "project-build",
+    category: "קבלן / שיפוצים",
+    title: "עבודות לפני ואחרי שמוכרות",
+    categoryEn: "Contractor / Renovation",
+    titleEn: "Before-and-after that sells",
+  },
 ];
 
 function Work() {
+  const { t } = useLang();
   return (
     <>
       <section className="page-intro">
         <Reveal className="page-heading">
-          <span className="section-eyebrow">העבודות שלנו</span>
-          <h1>סגנונות שאנחנו יודעים לבנות</h1>
-          <p>אתרים שבנינו, לצד קונספטים שממחישים את הסגנונות שאנחנו יודעים ליצור.</p>
+          <span className="section-eyebrow">{t("העבודות שלנו", "Our work")}</span>
+          <h1>{t("סגנונות שאנחנו יודעים לבנות", "Styles we know how to build")}</h1>
+          <p>
+            {t(
+              "אתרים שבנינו, לצד קונספטים שממחישים את הסגנונות שאנחנו יודעים ליצור.",
+              "Websites we’ve built, alongside concepts showing the styles we can create.",
+            )}
+          </p>
         </Reveal>
       </section>
       <section className="page-content">
@@ -55,9 +98,14 @@ function Work() {
             ))}
           </div>
           <Reveal className="section-heading concepts-heading">
-            <span className="section-eyebrow">כיווני עיצוב</span>
-            <h2>קונספטים לדוגמה</h2>
-            <p>הדמיות מקוריות שמציגות גישות עיצוב אפשריות למגוון תחומים.</p>
+            <span className="section-eyebrow">{t("כיווני עיצוב", "Design directions")}</span>
+            <h2>{t("קונספטים לדוגמה", "Sample concepts")}</h2>
+            <p>
+              {t(
+                "הדמיות מקוריות שמציגות גישות עיצוב אפשריות למגוון תחומים.",
+                "Original mockups showing possible design approaches for various fields.",
+              )}
+            </p>
           </Reveal>
           <div className="work-grid">
             {concepts.map((concept, index) => (
@@ -72,18 +120,22 @@ function Work() {
                       </div>
                       <div className="project-screen">
                         <div className="project-nav">
-                          <span className="project-nav-mark">{concept.category}</span>
+                          <span className="project-nav-mark">
+                            {t(concept.category, concept.categoryEn)}
+                          </span>
                           <span className="project-nav-items">
-                            <span>אודות</span>
-                            <span>השירותים</span>
-                            <span>צור קשר</span>
+                            <span>{t("אודות", "About")}</span>
+                            <span>{t("השירותים", "Services")}</span>
+                            <span>{t("צור קשר", "Contact")}</span>
                           </span>
                         </div>
                         <div className="project-screen-copy">
-                          <p className="project-screen-title">{concept.title}</p>
+                          <p className="project-screen-title">
+                            {t(concept.title, concept.titleEn)}
+                          </p>
                           <span className="project-screen-detail" />
                           <span className="project-screen-action">
-                            <span>לפרטים</span>
+                            <span>{t("לפרטים", "Details")}</span>
                           </span>
                         </div>
                         <div className="project-screen-visual" />
@@ -92,9 +144,9 @@ function Work() {
                   </div>
                   <div className="project-caption">
                     <div>
-                      <p>קונספט לדוגמה</p>
-                      <h3>{concept.category}</h3>
-                      <p className="project-caption-title">{concept.title}</p>
+                      <p>{t("קונספט לדוגמה", "Sample concept")}</p>
+                      <h3>{t(concept.category, concept.categoryEn)}</h3>
+                      <p className="project-caption-title">{t(concept.title, concept.titleEn)}</p>
                     </div>
                     <span className="project-caption-index">0{index + 1}</span>
                   </div>
@@ -103,7 +155,10 @@ function Work() {
             ))}
           </div>
           <p className="project-note">
-            ההדמיות בעמוד זה הן קונספטים להמחשת כיווני עיצוב, ולא פרויקטים של לקוחות.
+            {t(
+              "ההדמיות בעמוד זה הן קונספטים להמחשת כיווני עיצוב, ולא פרויקטים של לקוחות.",
+              "The mockups on this page are concepts illustrating design directions, not client projects.",
+            )}
           </p>
         </div>
       </section>

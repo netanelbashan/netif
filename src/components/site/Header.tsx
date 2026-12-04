@@ -3,16 +3,19 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { BrandMark } from "@/components/site/BrandMark";
 import { SITE } from "@/lib/site";
+import { useLang } from "@/lib/i18n";
+import { LanguageToggle } from "@/components/site/LanguageToggle";
 
 const links = [
-  { to: "/services", label: "שירותים" },
-  { to: "/work", label: "עבודות" },
-  { to: "/process", label: "תהליך העבודה" },
-  { to: "/contact", label: "צור קשר" },
+  { to: "/services", he: "שירותים", en: "Services" },
+  { to: "/work", he: "עבודות", en: "Work" },
+  { to: "/process", he: "תהליך העבודה", en: "Process" },
+  { to: "/contact", he: "צור קשר", en: "Contact" },
 ] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { t } = useLang();
   return (
     <header className="site-header fixed inset-x-0 top-0 z-50">
       <div className="site-header-inner flex items-center justify-between">
@@ -22,9 +25,12 @@ export function Header() {
           onClick={() => setOpen(false)}
         >
           <BrandMark className="site-brand-mark" />
-          {SITE.name}
+          {t(SITE.name, SITE.nameEn)}
         </Link>
-        <nav aria-label="ניווט ראשי" className="site-nav hidden items-center md:flex">
+        <nav
+          aria-label={t("ניווט ראשי", "Main navigation")}
+          className="site-nav hidden items-center md:flex"
+        >
           {links.map((l) => (
             <Link
               key={l.to}
@@ -32,36 +38,40 @@ export function Header() {
               className="site-nav-link text-sm"
               activeProps={{ className: "text-ink-foreground font-semibold" }}
             >
-              {l.label}
+              {t(l.he, l.en)}
             </Link>
           ))}
+          <LanguageToggle />
           <Link to="/contact" className="button-primary min-h-0 px-5 py-2 text-sm">
-            לשיחת ייעוץ
+            {t("לשיחת ייעוץ", "Free consultation")}
           </Link>
         </nav>
-        <button
-          className="site-menu-button md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "סגירת תפריט" : "פתיחת תפריט"}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageToggle />
+          <button
+            className="site-menu-button md:hidden"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? t("סגירת תפריט", "Close menu") : t("פתיחת תפריט", "Open menu")}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
       {open && (
         <nav
           id="mobile-navigation"
-          aria-label="ניווט ראשי"
+          aria-label={t("ניווט ראשי", "Main navigation")}
           className="site-mobile-nav flex flex-col gap-1 md:hidden"
         >
           {links.map((l) => (
             <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>
-              {l.label}
+              {t(l.he, l.en)}
             </Link>
           ))}
           <Link to="/contact" onClick={() => setOpen(false)} className="button-primary mt-2">
-            לשיחת ייעוץ
+            {t("לשיחת ייעוץ", "Free consultation")}
           </Link>
         </nav>
       )}
@@ -70,6 +80,7 @@ export function Header() {
 }
 
 export function Footer() {
+  const { t } = useLang();
   return (
     <footer className="site-footer">
       <div className="site-footer-inner flex flex-col items-center justify-between gap-4 text-sm md:flex-row">
@@ -79,8 +90,8 @@ export function Footer() {
         >
           <BrandMark className="site-brand-mark" />
           <span className="site-footer-wordmark">
-            <span>{SITE.name}</span>
-            <span>{SITE.tagline}</span>
+            <span>{t(SITE.name, SITE.nameEn)}</span>
+            <span>{t(SITE.tagline, SITE.taglineEn)}</span>
           </span>
         </Link>
         <p>
@@ -90,7 +101,9 @@ export function Footer() {
           {" · "}
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </p>
-        <p>© {new Date().getFullYear()} כל הזכויות שמורות</p>
+        <p>
+          © {new Date().getFullYear()} {t("כל הזכויות שמורות", "All rights reserved")}
+        </p>
       </div>
     </footer>
   );

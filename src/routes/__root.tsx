@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "@/components/site/Header";
+import { LanguageProvider, useLang } from "@/lib/i18n";
 
 function NotFoundComponent() {
   return (
@@ -133,14 +134,23 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a className="skip-link" href="#main-content">
-        מעבר לתוכן הראשי
-      </a>
-      <Header />
-      <main id="main-content" tabIndex={-1}>
-        <Outlet />
-      </main>
-      <Footer />
+      <LanguageProvider>
+        <SkipLink />
+        <Header />
+        <main id="main-content" tabIndex={-1}>
+          <Outlet />
+        </main>
+        <Footer />
+      </LanguageProvider>
     </QueryClientProvider>
+  );
+}
+
+function SkipLink() {
+  const { t } = useLang();
+  return (
+    <a className="skip-link" href="#main-content">
+      {t("מעבר לתוכן הראשי", "Skip to main content")}
+    </a>
   );
 }

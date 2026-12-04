@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/site/Reveal";
 import { CtaBand } from "@/components/site/CtaBand";
+import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/process")({
   head: () => ({
@@ -23,21 +24,52 @@ export const Route = createFileRoute("/process")({
 });
 
 const steps = [
-  { t: "שיחת ייעוץ ראשונית", d: "מכירים את העסק, הלקוחות והמטרות — ומבינים מה האתר צריך להשיג." },
-  { t: "תכנון", d: "בונים מבנה עמודים, תוכן וקריאות לפעולה שמובילים לפניות." },
-  { t: "עיצוב", d: "מעצבים מראה ייחודי שמתאים למותג שלכם, ומעדכנים לפי המשוב שלכם." },
-  { t: "פיתוח", d: "בונים אתר מהיר, מאובטח ומותאם לכל מסך ולמנועי חיפוש." },
-  { t: "השקה", d: "עולים לאוויר, בודקים שהכול עובד ומלווים אתכם גם אחרי." },
+  {
+    t: "שיחת ייעוץ ראשונית",
+    d: "מכירים את העסק, הלקוחות והמטרות — ומבינים מה האתר צריך להשיג.",
+    tEn: "Initial consultation",
+    dEn: "We get to know your business, customers and goals — and what the site needs to achieve.",
+  },
+  {
+    t: "תכנון",
+    d: "בונים מבנה עמודים, תוכן וקריאות לפעולה שמובילים לפניות.",
+    tEn: "Planning",
+    dEn: "We map out pages, content and calls to action that drive inquiries.",
+  },
+  {
+    t: "עיצוב",
+    d: "מעצבים מראה ייחודי שמתאים למותג שלכם, ומעדכנים לפי המשוב שלכם.",
+    tEn: "Design",
+    dEn: "We design a unique look that fits your brand, refined with your feedback.",
+  },
+  {
+    t: "פיתוח",
+    d: "בונים אתר מהיר, מאובטח ומותאם לכל מסך ולמנועי חיפוש.",
+    tEn: "Development",
+    dEn: "We build a fast, secure site that works on every screen and for search engines.",
+  },
+  {
+    t: "השקה",
+    d: "עולים לאוויר, בודקים שהכול עובד ומלווים אתכם גם אחרי.",
+    tEn: "Launch",
+    dEn: "We go live, check everything works and keep supporting you afterwards.",
+  },
 ];
 
 function Process() {
+  const { t } = useLang();
   return (
     <>
       <section className="page-intro">
         <Reveal className="page-heading">
-          <span className="section-eyebrow">תהליך העבודה</span>
-          <h1>פשוט, שקוף ומהיר</h1>
-          <p>אתם תמיד יודעים איפה אנחנו עומדים ומה השלב הבא.</p>
+          <span className="section-eyebrow">{t("תהליך העבודה", "Our process")}</span>
+          <h1>{t("פשוט, שקוף ומהיר", "Simple, transparent and fast")}</h1>
+          <p>
+            {t(
+              "אתם תמיד יודעים איפה אנחנו עומדים ומה השלב הבא.",
+              "You always know where things stand and what comes next.",
+            )}
+          </p>
         </Reveal>
       </section>
       <section className="page-content">
@@ -47,8 +79,8 @@ function Process() {
               <span className="process-number">{index + 1}</span>
               <Reveal delay={index * 70}>
                 <div className="process-copy">
-                  <h2>{step.t}</h2>
-                  <p>{step.d}</p>
+                  <h2>{t(step.t, step.tEn)}</h2>
+                  <p>{t(step.d, step.dEn)}</p>
                 </div>
               </Reveal>
             </li>
