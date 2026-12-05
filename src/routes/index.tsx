@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpLeft, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, Check, MessageCircle } from "lucide-react";
 import { CtaBand } from "@/components/site/CtaBand";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -19,7 +19,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "בשן דיגיטל – הבית של העסק שלך בדיגיטל" },
       {
         property: "og:description",
-        content: "בשן דיגיטל הוא סטודיו לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
+        content:
+          "בשן דיגיטל הוא סטודיו לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -84,7 +85,21 @@ function Index() {
   const { t } = useLang();
   return (
     <>
-      <section className="home-hero">
+      <section
+        className="home-hero"
+        onPointerMove={(event) => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty(
+            "--pointer-x",
+            `${((event.clientX - bounds.left) / bounds.width) * 100}%`,
+          );
+          event.currentTarget.style.setProperty(
+            "--pointer-y",
+            `${((event.clientY - bounds.top) / bounds.height) * 100}%`,
+          );
+        }}
+      >
         <div className="home-hero-inner">
           <div className="home-hero-copy">
             <span className="home-kicker animate-rise">
@@ -95,7 +110,7 @@ function Index() {
             </span>
             <h1 className="home-title animate-rise" style={{ animationDelay: "90ms" }}>
               {t("הבית של העסק שלך ", "Your business’s home ")}
-              <em>{t("בדיגיטל", "online")}</em>
+              <em>{t("בדיגיטל.", "online.")}</em>
             </h1>
             <p className="home-copy animate-rise" style={{ animationDelay: "180ms" }}>
               {t(
@@ -121,6 +136,95 @@ function Index() {
               >
                 <MessageCircle className="h-5 w-5" /> {t("וואטסאפ", "WhatsApp")}
               </a>
+            </div>
+          </div>
+          <div
+            className="hero-showcase animate-rise"
+            style={{ animationDelay: "180ms" }}
+            aria-hidden="true"
+          >
+            <div className="hero-orbit hero-orbit-one" />
+            <div className="hero-orbit hero-orbit-two" />
+            <div className="hero-browser">
+              <div className="hero-browser-bar">
+                <span className="hero-browser-dots">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="hero-browser-address">
+                  <span /> bashan.digital
+                </span>
+                <span className="hero-browser-menu">···</span>
+              </div>
+              <div className="hero-site-preview">
+                <div className="preview-nav">
+                  <span className="preview-brand">
+                    <span /> studio / 01
+                  </span>
+                  <span className="preview-nav-links">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="preview-nav-cta" />
+                </div>
+                <div className="preview-content">
+                  <span className="preview-kicker">
+                    <i /> BUILT FOR WHAT’S NEXT
+                  </span>
+                  <span className="preview-headline">
+                    A better
+                    <br />
+                    <b>kind of digital.</b>
+                  </span>
+                  <span className="preview-description">
+                    <i />
+                    <i />
+                  </span>
+                  <span className="preview-button">
+                    Explore the studio <span>↗</span>
+                  </span>
+                </div>
+                <div className="preview-art">
+                  <div className="preview-art-ring" />
+                  <div className="preview-art-sphere" />
+                  <span className="preview-art-star">✳</span>
+                </div>
+                <div className="preview-footer">
+                  <span>STRATEGY — DESIGN — DEVELOPMENT</span>
+                  <span>SCROLL TO EXPLORE ↓</span>
+                </div>
+              </div>
+            </div>
+            <div className="hero-phone">
+              <div className="phone-speaker" />
+              <div className="phone-preview">
+                <span className="phone-preview-mark" />
+                <span className="phone-preview-overline">YOUR NEXT CHAPTER</span>
+                <span className="phone-preview-title">
+                  Made to
+                  <br />
+                  move you.
+                </span>
+                <span className="phone-preview-line" />
+                <span className="phone-preview-art" />
+                <span className="phone-preview-button">
+                  Let’s talk <b>↗</b>
+                </span>
+              </div>
+            </div>
+            <div className="hero-proof-card">
+              <span className="proof-icon">
+                <Check />
+              </span>
+              <span>
+                <b>נבנה במיוחד בשבילכם</b>
+                <small>Designed around your business</small>
+              </span>
+            </div>
+            <div className="hero-showcase-label">
+              <span>01</span> DESIGN THAT MEANS BUSINESS
             </div>
           </div>
         </div>

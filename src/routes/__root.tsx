@@ -83,7 +83,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "בשן דיגיטל – הבית של העסק שלך בדיגיטל" },
       {
         name: "description",
-        content: "בשן דיגיטל הוא סטודיו לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
+        content:
+          "בשן דיגיטל הוא סטודיו לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
       },
       { property: "og:site_name", content: "בשן דיגיטל" },
       { property: "og:title", content: "בשן דיגיטל – הבית של העסק שלך בדיגיטל" },
@@ -104,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),
