@@ -6,12 +6,12 @@ import { useLang } from "@/lib/i18n";
 export const Route = createFileRoute("/process")({
   head: () => ({
     meta: [
-      { title: "תהליך העבודה – ביתא" },
+      { title: "תהליך העבודה – בשן דיגיטל" },
       {
         name: "description",
         content: "חמישה שלבים ברורים לבניית האתר שלכם: ייעוץ, תכנון, עיצוב, פיתוח והשקה.",
       },
-      { property: "og:title", content: "תהליך העבודה – ביתא" },
+      { property: "og:title", content: "תהליך העבודה – בשן דיגיטל" },
       {
         property: "og:description",
         content: "חמישה שלבים ברורים לבניית האתר שלכם: ייעוץ, תכנון, עיצוב, פיתוח והשקה.",

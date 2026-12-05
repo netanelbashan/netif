@@ -10,12 +10,12 @@ import { useLang } from "@/lib/i18n";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "בואו נדבר – ביתא" },
+      { title: "בואו נדבר – בשן דיגיטל" },
       {
         name: "description",
         content: "השאירו פרטים או שלחו הודעת וואטסאפ ונחזור אליכם לשיחת ייעוץ ללא עלות.",
       },
-      { property: "og:title", content: "בואו נדבר – ביתא" },
+      { property: "og:title", content: "בואו נדבר – בשן דיגיטל" },
       {
         property: "og:description",
         content: "השאירו פרטים או שלחו הודעת וואטסאפ ונחזור אליכם לשיחת ייעוץ ללא עלות.",

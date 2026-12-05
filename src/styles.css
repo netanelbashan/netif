@@ -1542,7 +1542,7 @@
   }
 }
 
-/* ביתא identity */
+/* Business identity */
 .site-header {
   border-bottom-color: color-mix(in oklab, var(--ink) 12%, transparent);
   background: color-mix(in oklab, var(--background) 92%, transparent);
@@ -1854,24 +1854,24 @@ html[dir="ltr"] .flip-ltr {
   transform: scaleX(-1);
 }
 
-/* Keep English copy and artwork in separate tracks instead of RTL offsets. */
-html[dir="ltr"] .home-hero {
+/* Keep business copy and the uploaded logo in separate layout tracks. */
+.home-hero {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   column-gap: 2rem;
 }
-html[dir="ltr"] .home-hero-inner {
+.home-hero-inner {
   min-width: 0;
 }
-html[dir="ltr"] .home-hero-copy {
+.home-hero-copy {
   max-width: 100%;
 }
-html[dir="ltr"] .home-title {
+.home-title {
   max-width: 100%;
   font-size: 4.5rem;
   letter-spacing: 0;
   overflow-wrap: break-word;
 }
-html[dir="ltr"] .home-art {
+.home-art {
   position: relative;
   inset: auto;
   width: min(100%, 650px);
@@ -1888,38 +1888,75 @@ html[dir="ltr"] .art-caption {
   padding-right: 0;
   padding-inline-start: 0.8rem;
 }
-html[dir="ltr"] .home-hero-note {
+.home-hero-note {
   right: auto;
   inset-inline-start: var(--page-gutter);
 }
 
 @media (max-width: 1100px) {
-  html[dir="ltr"] .home-title {
+  .home-title {
     font-size: 3.5rem;
   }
 }
 
 @media (max-width: 1000px) {
-  html[dir="ltr"] .home-hero {
+  .home-hero {
     grid-template-columns: minmax(0, 1fr);
     min-height: auto;
     row-gap: 1.5rem;
     padding-bottom: 1.4rem;
   }
-  html[dir="ltr"] .home-hero-copy {
+  .home-hero-copy {
     max-width: 700px;
   }
-  html[dir="ltr"] .home-art {
+  .home-art {
     width: min(100%, 340px);
   }
-  html[dir="ltr"] .home-hero-note {
+  .home-hero-note {
     position: static;
     margin-top: 0;
   }
 }
 
 @media (max-width: 640px) {
-  html[dir="ltr"] .home-title {
+  .home-title {
     font-size: 3.2rem;
+  }
+}
+
+/* Preserve the full supplied logo without cropping or recoloring. */
+.site-brand-mark,
+.site-footer-brand .site-brand-mark {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 0;
+  background: none;
+}
+.home-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+@media (min-width: 768px) and (max-width: 1100px) {
+  .site-nav {
+    gap: 1rem;
+  }
+  .site-brand {
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .site-brand {
+    gap: 0.5rem;
+    font-size: 0.95rem;
+  }
+  .site-brand .site-brand-mark {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 }

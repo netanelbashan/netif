@@ -80,13 +80,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ביתא – הבית של העסק שלך בדיגיטל" },
+      { title: "בשן דיגיטל – הבית של העסק שלך בדיגיטל" },
       {
         name: "description",
-        content: "ביתא הוא בית לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
+        content: "בשן דיגיטל הוא סטודיו לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
       },
-      { property: "og:site_name", content: "ביתא" },
-      { property: "og:title", content: "ביתא – הבית של העסק שלך בדיגיטל" },
+      { property: "og:site_name", content: "בשן דיגיטל" },
+      { property: "og:title", content: "בשן דיגיטל – הבית של העסק שלך בדיגיטל" },
       {
         property: "og:description",
         content: "עיצוב ובניית אתרים עם יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
@@ -99,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

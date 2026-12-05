@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpLeft, MessageCircle } from "lucide-react";
-import type { PointerEvent } from "react";
 import { BrandMark } from "@/components/site/BrandMark";
 import { CtaBand } from "@/components/site/CtaBand";
 import { ProjectCard } from "@/components/site/ProjectCard";
@@ -12,16 +11,16 @@ import { whatsappLink } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ביתא – הבית של העסק שלך בדיגיטל" },
+      { title: "בשן דיגיטל – הבית של העסק שלך בדיגיטל" },
       {
         name: "description",
         content:
-          "ביתא הוא בית לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי. הבית הדיגיטלי הייחודי של העסק שלך.",
+          "בשן דיגיטל הוא סטודיו לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי. הבית הדיגיטלי הייחודי של העסק שלך.",
       },
-      { property: "og:title", content: "ביתא – הבית של העסק שלך בדיגיטל" },
+      { property: "og:title", content: "בשן דיגיטל – הבית של העסק שלך בדיגיטל" },
       {
         property: "og:description",
-        content: "ביתא הוא בית לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
+        content: "בשן דיגיטל הוא סטודיו לעיצוב ובניית אתרים, המשלב יצירתיות, טכנולוגיה מתקדמת ויחס אישי.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -82,19 +81,6 @@ const pathways = [
   },
 ];
 
-function moveArtwork(event: PointerEvent<HTMLDivElement>) {
-  if (event.pointerType !== "mouse") return;
-  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty(
-    "--pointer-x",
-    `${((event.clientX - left) / width - 0.5) * 18}px`,
-  );
-  event.currentTarget.style.setProperty(
-    "--pointer-y",
-    `${((event.clientY - top) / height - 0.5) * 18}px`,
-  );
-}
-
 function Index() {
   const { t } = useLang();
   return (
@@ -142,25 +128,9 @@ function Index() {
         <div
           className="home-art animate-rise"
           aria-hidden="true"
-          onPointerMove={moveArtwork}
-          onPointerLeave={(event) => {
-            event.currentTarget.style.setProperty("--pointer-x", "0px");
-            event.currentTarget.style.setProperty("--pointer-y", "0px");
-          }}
           style={{ animationDelay: "200ms" }}
         >
-          <div className="art-halo" />
-          <div className="art-orbit" />
-          <div className="art-core">
-            <BrandMark className="art-brand-mark" />
-          </div>
-          <span className="art-star art-star-one" />
-          <span className="art-star art-star-two" />
-          <span className="art-star art-star-three" />
-          <p className="art-caption">
-            {t("ביתא", "Beita")}
-            <span>{t("עיצוב · פיתוח · יחס אישי", "Design · Development · Personal care")}</span>
-          </p>
+          <BrandMark className="home-logo" />
         </div>
         <p className="home-hero-note">
           {t("מדויקים לפרטים, מהירים לעסק", "Precise in detail, fast for business")}
@@ -224,7 +194,7 @@ function Index() {
         <div className="section-shell">
           <Reveal className="section-heading">
             <span className="section-eyebrow">
-              {t("נעים להכיר, אנחנו ביתא", "Nice to meet you, we’re Beita")}
+              {t("נעים להכיר, אנחנו בשן דיגיטל", "Nice to meet you, we’re Bashan Digital")}
             </span>
             <h2>{t("מהרעיון הראשון ועד לאתר באוויר", "From first idea to a live website")}</h2>
             <p>

@@ -8,13 +8,13 @@ import { useLang } from "@/lib/i18n";
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "העבודות שלנו – ביתא" },
+      { title: "העבודות שלנו – בשן דיגיטל" },
       {
         name: "description",
         content:
           "אתרים שבנינו לצד קונספטים שממחישים סגנונות לעסקים, מסעדות, קליניקות, חנויות ונותני שירות.",
       },
-      { property: "og:title", content: "העבודות שלנו – ביתא" },
+      { property: "og:title", content: "העבודות שלנו – בשן דיגיטל" },
       {
         property: "og:description",
         content:
