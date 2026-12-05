@@ -33,3 +33,4 @@ use the editor.
 - Featured client projects share src/lib/projects.ts across home and work pages so additions stay consistent.
 - Contact form inserts directly into contact_submissions via an anon insert-only RLS policy; nobody anonymous can read it.
 - Hebrew/English: text is inline t(he, en) via useLang() from src/lib/i18n.tsx; choice saved in localStorage and sets html lang/dir, Hebrew is the default so SSR stays RTL.
+- English homepage copy and artwork use separate grid tracks, stacked at narrower widths, so longer English text cannot collide with RTL-positioned artwork.
