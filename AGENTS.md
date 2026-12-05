@@ -33,5 +33,5 @@ use the editor.
 - Featured client projects share src/lib/projects.ts across home and work pages so additions stay consistent.
 - Contact form inserts directly into contact_submissions via an anon insert-only RLS policy; nobody anonymous can read it.
 - Hebrew/English: text is inline t(he, en) via useLang() from src/lib/i18n.tsx; choice saved in localStorage and sets html lang/dir, Hebrew is the default so SSR stays RTL.
-- Homepage copy and the uploaded brand logo use separate grid tracks in both languages, stacked at narrower widths, to prevent overlap.
+- The homepage introduction uses a single text-only grid track in both languages; shared branding remains in the header and footer.
 - The shared BrandMark renders the uploaded CDN logo without cropping; the browser icon is a separately downsized public PNG so favicon requests work outside the app asset flow.

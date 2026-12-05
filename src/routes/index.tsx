@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpLeft, MessageCircle } from "lucide-react";
-import { BrandMark } from "@/components/site/BrandMark";
 import { CtaBand } from "@/components/site/CtaBand";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -124,13 +123,6 @@ function Index() {
               </a>
             </div>
           </div>
-        </div>
-        <div
-          className="home-art animate-rise"
-          aria-hidden="true"
-          style={{ animationDelay: "200ms" }}
-        >
-          <BrandMark className="home-logo" />
         </div>
         <p className="home-hero-note">
           {t("מדויקים לפרטים, מהירים לעסק", "Precise in detail, fast for business")}
