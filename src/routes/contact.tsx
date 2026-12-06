@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
+import { m, useReducedMotion } from "motion/react";
 import { z } from "zod";
 import { MessageCircle, Phone, Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -51,6 +52,7 @@ const makeSchema = (t: (he: string, en: string) => string) =>
 
 function Contact() {
   const { t } = useLang();
+  const reduceMotion = useReducedMotion();
   const schema = makeSchema(t);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -128,20 +130,33 @@ function Contact() {
 
         <Reveal delay={120} className="contact-form-panel">
           {status === "done" ? (
-            <div className="contact-success" role="status" aria-live="polite">
+            <m.div
+              className="contact-success"
+              role="status"
+              aria-live="polite"
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
               <CheckCircle2 className="h-16 w-16" />
               <h2>{t("תודה! הפרטים התקבלו", "Thank you! We got your details")}</h2>
               <p>{t("נחזור אליכם בהקדם.", "We’ll get back to you soon.")}</p>
-              <button onClick={() => setStatus("idle")}>
+              <m.button
+                onClick={() => setStatus("idle")}
+                whileTap={reduceMotion ? {} : { scale: 0.98 }}
+              >
                 {t("שליחת פנייה נוספת", "Send another inquiry")}
-              </button>
-            </div>
+              </m.button>
+            </m.div>
           ) : (
-            <form
+            <m.form
               onSubmit={onSubmit}
               noValidate
               className="contact-form"
               aria-busy={status === "sending"}
+              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
             >
               <Field id="name" label={t("שם מלא", "Full name")} error={errors["name"]}>
                 <input
@@ -208,23 +223,31 @@ function Contact() {
                 />
               </Field>
               {status === "error" && (
-                <p className="contact-error" role="alert">
+                <m.p
+                  className="contact-error"
+                  role="alert"
+                  initial={reduceMotion ? false : { opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
                   {t(
                     "משהו השתבש בשליחת הפרטים. נסו שוב או שלחו לנו וואטסאפ.",
                     "Something went wrong sending your details. Try again or message us on WhatsApp.",
                   )}
-                </p>
+                </m.p>
               )}
-              <button
+              <m.button
                 disabled={status === "sending"}
                 className="button-primary contact-submit disabled:cursor-wait disabled:opacity-70"
+                whileHover={reduceMotion ? {} : { y: -2 }}
+                whileTap={reduceMotion ? {} : { scale: 0.985 }}
               >
                 {status === "sending" && (
                   <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
                 )}
                 {status === "sending" ? t("שולחים…", "Sending…") : t("שליחה", "Send")}
-              </button>
-            </form>
+              </m.button>
+            </m.form>
           )}
         </Reveal>
       </div>

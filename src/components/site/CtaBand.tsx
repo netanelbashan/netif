@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { Reveal } from "./Reveal";
+import { Magnetic } from "./Magnetic";
 import { useLang } from "@/lib/i18n";
 
 export function CtaBand() {
@@ -16,9 +17,11 @@ export function CtaBand() {
               "A free, no-commitment first consultation. Together we'll figure out what your business needs.",
             )}
           </p>
-          <Link to="/contact" className="button-primary">
-            {t("בואו נדבר", "Let's talk")} <ArrowLeft className="flip-ltr h-5 w-5" />
-          </Link>
+          <Magnetic>
+            <Link to="/contact" className="button-primary">
+              {t("בואו נדבר", "Let's talk")} <ArrowLeft className="flip-ltr h-5 w-5" />
+            </Link>
+          </Magnetic>
         </div>
       </Reveal>
     </section>

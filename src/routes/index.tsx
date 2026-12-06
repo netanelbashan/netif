@@ -1,8 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpLeft, Check, MessageCircle } from "lucide-react";
+import { m, useReducedMotion, type Variants } from "motion/react";
 import { CtaBand } from "@/components/site/CtaBand";
+import { Faq } from "@/components/site/Faq";
+import { Magnetic } from "@/components/site/Magnetic";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
+import { WebsiteShowcase } from "@/components/site/WebsiteShowcase";
 import { projects } from "@/lib/projects";
 import { useLang } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/site";
@@ -83,6 +87,28 @@ const pathways = [
 
 function Index() {
   const { t } = useLang();
+  const reduceMotion = useReducedMotion();
+  const heroCopyVariants: Variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.11, delayChildren: 0.12 } },
+  };
+  const heroItemVariants: Variants = {
+    hidden: { opacity: 0, y: 18 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: [0.2, 0.7, 0.2, 1] },
+    },
+  };
+  const heroTitleVariants: Variants = {
+    hidden: { opacity: 0, y: 22, clipPath: "inset(0 0 100% 0)" },
+    visible: {
+      opacity: 1,
+      y: 0,
+      clipPath: "inset(0 0 0% 0)",
+      transition: { duration: 0.82, ease: [0.2, 0.7, 0.2, 1] },
+    },
+  };
   return (
     <>
       <section
@@ -101,28 +127,35 @@ function Index() {
         }}
       >
         <div className="home-hero-inner">
-          <div className="home-hero-copy">
-            <span className="home-kicker animate-rise">
+          <m.div
+            className="home-hero-copy"
+            variants={heroCopyVariants}
+            initial={reduceMotion ? false : "hidden"}
+            animate="visible"
+          >
+            <m.span className="home-kicker" variants={heroItemVariants}>
               {t(
                 "עיצוב ובניית אתרים, עם יחס אישי",
                 "Web design & development, with a personal touch",
               )}
-            </span>
-            <h1 className="home-title animate-rise" style={{ animationDelay: "90ms" }}>
+            </m.span>
+            <m.h1 className="home-title" variants={heroTitleVariants}>
               {t("הבית של העסק שלך ", "Your business’s home ")}
               <em>{t("בדיגיטל.", "online.")}</em>
-            </h1>
-            <p className="home-copy animate-rise" style={{ animationDelay: "180ms" }}>
+            </m.h1>
+            <m.p className="home-copy" variants={heroItemVariants}>
               {t(
                 "אנחנו משפחה של אנשי עיצוב וטכנולוגיה, שיוצרים לכל עסק בית דיגיטלי ייחודי, מעוצב בקפידה ומותאם בדיוק עבורו.",
                 "We’re a family of designers and technologists creating a unique, carefully crafted digital home tailored to each business.",
               )}
-            </p>
-            <div className="home-actions animate-rise" style={{ animationDelay: "270ms" }}>
-              <Link to="/contact" className="button-primary">
-                {t("בואו נבנה משהו משלכם", "Let’s build yours")}{" "}
-                <ArrowLeft className="flip-ltr h-5 w-5" />
-              </Link>
+            </m.p>
+            <m.div className="home-actions" variants={heroItemVariants}>
+              <Magnetic>
+                <Link to="/contact" className="button-primary">
+                  {t("בואו נבנה משהו משלכם", "Let’s build yours")}{" "}
+                  <ArrowLeft className="flip-ltr h-5 w-5" />
+                </Link>
+              </Magnetic>
               <a
                 href={whatsappLink(
                   t(
@@ -136,12 +169,14 @@ function Index() {
               >
                 <MessageCircle className="h-5 w-5" /> {t("וואטסאפ", "WhatsApp")}
               </a>
-            </div>
-          </div>
-          <div
-            className="hero-showcase animate-rise"
-            style={{ animationDelay: "180ms" }}
+            </m.div>
+          </m.div>
+          <m.div
+            className="hero-showcase"
             aria-hidden="true"
+            initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: reduceMotion ? 0 : 0.28, ease: [0.2, 0.7, 0.2, 1] }}
           >
             <div className="hero-orbit hero-orbit-one" />
             <div className="hero-orbit hero-orbit-two" />
@@ -226,7 +261,7 @@ function Index() {
             <div className="hero-showcase-label">
               <span>01</span> DESIGN THAT MEANS BUSINESS
             </div>
-          </div>
+          </m.div>
         </div>
         <p className="home-hero-note">
           {t("מדויקים לפרטים, מהירים לעסק", "Precise in detail, fast for business")}
@@ -259,6 +294,7 @@ function Index() {
           </div>
         </div>
       </section>
+      <WebsiteShowcase />
 
       <section className="home-section">
         <div className="section-shell">
@@ -312,6 +348,7 @@ function Index() {
           </div>
         </div>
       </section>
+      <Faq />
       <CtaBand />
     </>
   );

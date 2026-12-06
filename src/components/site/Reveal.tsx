@@ -10,31 +10,35 @@ export function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const element = ref.current;
+    if (!element) return;
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     )
       return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e?.isIntersecting) {
-          el.classList.remove("is-pending");
-          el.classList.add("is-visible");
-          io.disconnect();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          element.classList.remove("is-pending");
+          element.classList.add("is-visible");
+          observer.disconnect();
         }
       },
       { threshold: 0.12 },
     );
-    el.classList.add("is-pending");
-    io.observe(el);
+    element.classList.add("is-pending");
+    observer.observe(element);
+
     return () => {
-      io.disconnect();
-      el.classList.remove("is-pending");
+      observer.disconnect();
+      element.classList.remove("is-pending");
     };
   }, []);
+
   return (
     <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
