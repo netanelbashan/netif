@@ -1,4 +1,3 @@
-import { ArrowUpLeft } from "lucide-react";
 import { m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import type { PointerEvent } from "react";
 import { useLang } from "@/lib/i18n";
@@ -12,7 +11,7 @@ type Project = {
   img: string;
 };
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project }: { project: Project }) {
   const { t } = useLang();
   const reduceMotion = useReducedMotion();
   const rotateX = useMotionValue(0);
@@ -44,31 +43,31 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       onPointerLeave={resetTilt}
     >
       <div className="project-visual project-live-visual">
-        <div className="project-browser project-live-window">
-          <div className="project-browser-bar">
-            <i />
-            <i />
-            <i />
+        <div className="project-laptop">
+          <div className="project-laptop-display">
+            <div className="project-browser project-live-window">
+              <div className="project-browser-bar">
+                <i />
+                <i />
+                <i />
+              </div>
+              <img
+                src={project.img}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="project-live-image"
+              />
+            </div>
           </div>
-          <img
-            src={project.img}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="project-live-image"
-          />
+          <div className="project-laptop-base" aria-hidden="true" />
         </div>
-        <span className="project-live-cta">{t("לצפייה באתר", "View website")}</span>
       </div>
       <div className="project-caption">
         <div>
           <p>{t(project.type, project.typeEn)}</p>
           <h2>{t(project.name, project.nameEn)}</h2>
         </div>
-        <span className="project-caption-index">
-          <span className="sr-only">{t("פרויקט ", "Project ")}</span>0{index + 1}
-          <ArrowUpLeft className="project-live-arrow flip-ltr h-4 w-4" aria-hidden="true" />
-        </span>
       </div>
     </m.a>
   );

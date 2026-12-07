@@ -93,7 +93,7 @@ function Work() {
           <div className="work-grid">
             {projects.map((project, index) => (
               <Reveal key={project.url} delay={index * 100}>
-                <ProjectCard project={project} index={index} />
+                <ProjectCard project={project} />
               </Reveal>
             ))}
           </div>

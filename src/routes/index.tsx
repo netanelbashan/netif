@@ -288,7 +288,7 @@ function Index() {
           <div className="home-project-grid">
             {projects.map((project, index) => (
               <Reveal key={project.url} delay={index * 100}>
-                <ProjectCard project={project} index={index} />
+                <ProjectCard project={project} />
               </Reveal>
             ))}
           </div>
