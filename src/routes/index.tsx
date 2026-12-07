@@ -254,8 +254,8 @@ function Index() {
                 <Check />
               </span>
               <span>
-                <b>נבנה במיוחד בשבילכם</b>
-                <small>Designed around your business</small>
+                <b>{t("נבנה במיוחד בשבילכם", "Built just for you")}</b>
+                <small>{t("בעיצוב שנבנה סביב העסק שלכם", "Designed around your business")}</small>
               </span>
             </div>
             <div className="hero-showcase-label">

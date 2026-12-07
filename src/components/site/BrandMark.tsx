@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import logo from "@/assets/brand/bashan-digital-logo.png.asset.json";
+import logo from "@/assets/brand/bashan-digital-logo-mark.png.asset.json";
 
 export function BrandMark({ className = "" }: { className?: string }) {
   const imageRef = useRef<HTMLImageElement>(null);
@@ -16,8 +16,8 @@ export function BrandMark({ className = "" }: { className?: string }) {
       className={className}
       src={logo.url}
       alt=""
-      width={48}
-      height={48}
+      width={1418}
+      height={709}
       onError={(event) => {
         event.currentTarget.onerror = null;
         event.currentTarget.src = "/favicon.png";

@@ -162,13 +162,10 @@
   font-size: 1.15rem;
 }
 .site-brand-mark {
-  display: grid;
-  width: 2rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border-radius: 0.6rem;
-  background: var(--gradient-primary);
-  color: var(--primary-foreground);
+  display: block;
+  width: auto;
+  height: 2.35rem;
+  border-radius: 0.7rem;
 }
 .site-nav {
   gap: clamp(1rem, 2.3vw, 2.2rem);
@@ -1624,11 +1621,9 @@
   font-size: 1.12rem;
 }
 .site-brand-mark {
-  width: 2.5rem;
-  border-radius: 0.75rem;
-  background: #fff;
-  object-fit: contain;
-  box-shadow: 0 0 25px rgb(139 92 246 / 15%);
+  height: 2.6rem;
+  border-radius: 0.85rem;
+  box-shadow: 0 12px 30px -18px rgb(0 0 0 / 60%);
 }
 .site-nav {
   gap: clamp(1.15rem, 2.4vw, 2.3rem);
@@ -1709,7 +1704,7 @@
   gap: 0.75rem;
 }
 .site-footer-brand .site-brand-mark {
-  width: 2.4rem;
+  height: 2.5rem;
 }
 .site-footer-wordmark {
   display: grid;
@@ -2748,7 +2743,7 @@
     font-size: 1rem;
   }
   .site-brand-mark {
-    width: 2.2rem;
+    height: 2.2rem;
   }
   .site-mobile-nav {
     padding-inline: 1rem;
@@ -2932,7 +2927,7 @@
     font-size: 0.9rem;
   }
   .site-brand-mark {
-    width: 2rem;
+    height: 2rem;
   }
   .home-title {
     font-size: 2.85rem;
@@ -2956,9 +2951,9 @@
 }
 .site-brand-mark {
   display: block;
-  width: 2.45rem;
+  width: auto;
   height: 2.45rem;
-  border-radius: 0;
+  border-radius: 0.7rem;
   background: none;
   color: var(--ink);
 }
@@ -2995,8 +2990,8 @@
   gap: 0.55rem;
 }
 .site-footer-brand .site-brand-mark {
-  width: 2rem;
-  height: 2rem;
+  width: auto;
+  height: 2.4rem;
   color: var(--ink-foreground);
 }
 .site-footer-wordmark {
@@ -3324,11 +3319,11 @@ html[dir="ltr"] .art-caption {
 /* Preserve the full supplied logo without cropping or recoloring. */
 .site-brand-mark,
 .site-footer-brand .site-brand-mark {
-  width: 3rem;
-  height: 3rem;
+  width: auto;
+  height: 2.6rem;
   flex-shrink: 0;
   object-fit: contain;
-  border-radius: 0;
+  border-radius: 0.85rem;
   background: none;
 }
 @media (min-width: 768px) and (max-width: 1100px) {
@@ -3346,7 +3341,7 @@ html[dir="ltr"] .art-caption {
     font-size: 0.95rem;
   }
   .site-brand .site-brand-mark {
-    width: 2.5rem;
+    width: auto;
     height: 2.5rem;
   }
 }

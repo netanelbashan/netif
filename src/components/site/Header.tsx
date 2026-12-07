@@ -24,11 +24,11 @@ export function Header() {
       <div className="site-header-inner flex items-center justify-between">
         <Link
           to="/"
-          className="site-brand flex items-center font-display font-bold"
+          className="site-brand flex items-center"
+          aria-label={t(SITE.name, SITE.nameEn)}
           onClick={() => setOpen(false)}
         >
           <BrandMark className="site-brand-mark" />
-          {t(SITE.name, SITE.nameEn)}
         </Link>
         <nav
           aria-label={t("ניווט ראשי", "Main navigation")}
