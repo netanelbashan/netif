@@ -10,10 +10,6 @@ import { steps } from "@/lib/process";
 /** The five steps, joined by a line that draws itself as the visitor scrolls. */
 export function ProcessTimeline() {
   const { t } = useLang();
-  const reduceMotion = useReducedMotion();
-  const ref = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
 
   return (
     <section className="home-section timeline-section">
@@ -40,38 +36,48 @@ export function ProcessTimeline() {
             </Link>
           </Reveal>
         </div>
-        <ol ref={ref} className="timeline-list">
-          <span className="timeline-rail" aria-hidden="true">
-            <m.span
-              className="timeline-rail-fill"
-              style={reduceMotion ? { scaleY: 1 } : { scaleY }}
-            />
-          </span>
-          {steps.map((step, index) => (
-            <li key={step.tEn} className="timeline-step">
-              <m.span
-                className="timeline-dot"
-                initial={reduceMotion ? false : { scale: 0.4, opacity: 0.3 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ amount: 1, margin: "0px 0px -35% 0px" }}
-                transition={{ type: "spring", stiffness: 300, damping: 18 }}
-              >
-                {index + 1}
-              </m.span>
-              <m.div
-                className="timeline-body"
-                initial={reduceMotion ? false : { opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
-              >
-                <h3>{t(step.t, step.tEn)}</h3>
-                <p>{t(step.d, step.dEn)}</p>
-              </m.div>
-            </li>
-          ))}
-        </ol>
+        <TimelineSteps />
       </div>
     </section>
+  );
+}
+
+/** The five steps, joined by a rail that fills in as the visitor scrolls. */
+export function TimelineSteps({ className = "" }: { className?: string }) {
+  const { t } = useLang();
+  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
+
+  return (
+    <ol ref={ref} className={`timeline-list ${className}`}>
+      <span className="timeline-rail" aria-hidden="true">
+        <m.span className="timeline-rail-fill" style={reduceMotion ? { scaleY: 1 } : { scaleY }} />
+      </span>
+      {steps.map((step, index) => (
+        <li key={step.tEn} className="timeline-step">
+          <m.span
+            className="timeline-dot"
+            initial={reduceMotion ? false : { scale: 0.4, opacity: 0.3 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ amount: 1, margin: "0px 0px -35% 0px" }}
+            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+          >
+            {index + 1}
+          </m.span>
+          <m.div
+            className="timeline-body"
+            initial={reduceMotion ? false : { opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.6, ease: [0.2, 0.7, 0.2, 1] }}
+          >
+            <h3>{t(step.t, step.tEn)}</h3>
+            <p>{t(step.d, step.dEn)}</p>
+          </m.div>
+        </li>
+      ))}
+    </ol>
   );
 }

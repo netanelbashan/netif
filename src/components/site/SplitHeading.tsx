@@ -20,10 +20,13 @@ export function SplitHeading({
   text,
   as = "h2",
   className = "",
+  immediate = false,
 }: {
   text: string;
   as?: "h1" | "h2" | "h3";
   className?: string;
+  /** Animate on mount instead of waiting to scroll into view (for page titles). */
+  immediate?: boolean;
 }) {
   const reduceMotion = useReducedMotion();
   if (reduceMotion) return createElement(as, { className }, text);
@@ -34,8 +37,9 @@ export function SplitHeading({
       aria-label={text}
       variants={container}
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.6 }}
+      {...(immediate
+        ? { animate: "visible" }
+        : { whileInView: "visible", viewport: { once: true, amount: 0.6 } })}
     >
       {text.split(" ").map((part, index, all) => (
         <Fragment key={`${part}-${index}`}>

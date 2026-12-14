@@ -1,6 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Building2, MousePointerClick, Palette, ShoppingBag, Check } from "lucide-react";
-import { Reveal } from "@/components/site/Reveal";
+import { m, useReducedMotion } from "motion/react";
+import { Marquee } from "@/components/site/Marquee";
+import { PageHero } from "@/components/site/PageHero";
+import { Parallax } from "@/components/site/Parallax";
+import { Stats } from "@/components/site/Stats";
+import { TiltCard } from "@/components/site/TiltCard";
 import { CtaBand } from "@/components/site/CtaBand";
 import { useLang } from "@/lib/i18n";
 
@@ -68,46 +73,58 @@ const services = [
 
 function Services() {
   const { t, lang } = useLang();
+  const reduceMotion = useReducedMotion();
   return (
     <>
-      <section className="page-intro">
-        <Reveal className="page-heading">
-          <span className="section-eyebrow">{t("שירותים", "Services")}</span>
-          <h1>{t("מה אנחנו בונים בשבילכם", "What we build for you")}</h1>
-          <p>
-            {t(
-              "פתרון מותאם לכל סוג עסק ולכל מטרה.",
-              "A tailored solution for every kind of business and goal.",
-            )}
-          </p>
-        </Reveal>
-      </section>
-      <section className="page-content">
+      <PageHero
+        eyebrow={t("שירותים", "Services")}
+        title={t("מה אנחנו בונים בשבילכם", "What we build for you")}
+        text={t(
+          "פתרון מותאם לכל סוג עסק ולכל מטרה.",
+          "A tailored solution for every kind of business and goal.",
+        )}
+        glyph="◆"
+      />
+      <section className="page-content page-content-parallax">
+        <Parallax speed={0.3} className="section-orb section-orb-rose" />
         <div className="page-content-inner service-grid">
           {services.map((service, index) => (
-            <Reveal key={service.title}>
-              <article className="service-item">
-                <div className="service-topline">
-                  <span className="service-symbol">
-                    <service.icon className="h-5 w-5" />
-                  </span>
-                  <span className="service-number">0{index + 1}</span>
-                </div>
-                <h2>{t(service.title, service.titleEn)}</h2>
-                <p>{t(service.text, service.textEn)}</p>
-                <ul className="service-points">
-                  {(lang === "en" ? service.itemsEn : service.items).map((item) => (
-                    <li key={item}>
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
+            <m.div
+              key={service.title}
+              className="service-cell"
+              initial={reduceMotion ? false : { opacity: 0, y: 60, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.8, delay: (index % 2) * 0.12, ease: [0.2, 0.7, 0.2, 1] }}
+            >
+              <Parallax speed={index % 2 === 0 ? 0.03 : -0.05}>
+                <TiltCard>
+                  <article className="service-item">
+                    <div className="service-topline">
+                      <span className="service-symbol">
+                        <service.icon className="h-5 w-5" />
+                      </span>
+                      <span className="service-number">0{index + 1}</span>
+                    </div>
+                    <h2>{t(service.title, service.titleEn)}</h2>
+                    <p>{t(service.text, service.textEn)}</p>
+                    <ul className="service-points">
+                      {(lang === "en" ? service.itemsEn : service.items).map((item) => (
+                        <li key={item} className="service-point">
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </TiltCard>
+              </Parallax>
+            </m.div>
           ))}
         </div>
       </section>
+      <Marquee />
+      <Stats />
       <CtaBand />
     </>
   );

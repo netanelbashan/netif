@@ -5661,3 +5661,258 @@ html {
     left: 1%;
   }
 }
+
+/* ==========================================================================
+   Inner pages: parallax heroes, tilt cards, timeline page
+   ========================================================================== */
+
+.page-hero {
+  position: relative;
+  display: grid;
+  min-height: min(620px, 78svh);
+  align-content: center;
+  overflow: clip;
+  isolation: isolate;
+  padding-bottom: 5rem;
+}
+.page-hero .page-heading {
+  position: relative;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+.page-hero .page-heading h1 {
+  margin-top: 0.9rem;
+  color: var(--brand-petrol);
+}
+.page-hero .page-heading p {
+  margin-top: 1.2rem;
+  color: var(--brand-muted);
+  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+  line-height: 1.8;
+}
+.page-hero-blob-one {
+  top: -25%;
+  inset-inline-start: -10%;
+  width: min(55vw, 620px);
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--brand-rose) 26%, transparent);
+  animation: blob-drift 18s ease-in-out infinite alternate;
+}
+.page-hero-blob-two {
+  bottom: -35%;
+  inset-inline-end: 5%;
+  width: min(45vw, 520px);
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--brand-teal) 11%, transparent);
+  animation: blob-drift 24s ease-in-out infinite alternate-reverse;
+}
+.page-hero-ring {
+  position: absolute;
+  z-index: -1;
+  top: 18%;
+  inset-inline-start: 12%;
+  width: clamp(10rem, 22vw, 20rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--brand-petrol) 14%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.page-hero-ring::after {
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand-rose);
+  content: "";
+}
+.page-hero-glyph-wrap {
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  inset-inline-start: 6%;
+  pointer-events: none;
+}
+.page-hero-glyph {
+  display: block;
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(9rem, 20vw, 18rem);
+  line-height: 1;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--brand-teal) 30%, transparent);
+}
+@media (max-width: 640px) {
+  .page-hero {
+    min-height: auto;
+    padding-bottom: 3rem;
+  }
+  .page-hero-glyph {
+    font-size: 7rem;
+    opacity: 0.6;
+  }
+}
+
+/* Generic tilt card with spotlight */
+.tilt-card {
+  position: relative;
+  height: 100%;
+  border-radius: 1rem;
+  transform-style: preserve-3d;
+}
+.tilt-card-spot {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--brand-white) 45%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+  mix-blend-mode: soft-light;
+}
+.tilt-card:hover .tilt-card-spot {
+  opacity: 1;
+}
+
+/* Services */
+.page-content-parallax {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.section-orb-teal {
+  bottom: 10%;
+  inset-inline-end: -10%;
+  width: 30vw;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--brand-teal) 16%, transparent);
+}
+.service-cell .service-item {
+  height: 100%;
+  transition:
+    box-shadow 400ms ease,
+    border-color 400ms ease;
+}
+.service-cell .tilt-card:hover .service-item {
+  border-color: color-mix(in srgb, var(--brand-teal) 40%, var(--border));
+  box-shadow: var(--shadow-elegant);
+}
+.service-cell .service-symbol {
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 300ms ease,
+    color 300ms ease;
+}
+.service-cell .tilt-card:hover .service-symbol {
+  background: var(--brand-teal);
+  color: var(--brand-white);
+  transform: rotate(-8deg) scale(1.1);
+}
+.service-point {
+  transition: transform 300ms ease;
+}
+.service-cell .tilt-card:hover .service-point {
+  transform: translateX(-4px);
+}
+[dir="ltr"] .service-cell .tilt-card:hover .service-point {
+  transform: translateX(4px);
+}
+.service-cell .tilt-card:hover .service-point:nth-child(2) {
+  transition-delay: 60ms;
+}
+.service-cell .tilt-card:hover .service-point:nth-child(3) {
+  transition-delay: 120ms;
+}
+
+/* Process page timeline */
+.process-timeline-inner {
+  max-width: 860px;
+  margin-inline: auto;
+}
+.timeline-list-wide .timeline-body {
+  padding: 1.8rem 2rem;
+}
+.timeline-list-wide .timeline-body h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+}
+.timeline-list-wide .timeline-body p {
+  font-size: 1.05rem;
+}
+.process-timeline-page {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+/* Contact */
+.contact-page-parallax {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+.contact-blob-one {
+  top: 0;
+  inset-inline-end: -10%;
+  width: min(50vw, 560px);
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--brand-rose) 24%, transparent);
+}
+.contact-blob-two {
+  bottom: -10%;
+  inset-inline-start: -8%;
+  width: min(45vw, 480px);
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--brand-teal) 16%, transparent);
+}
+.contact-ring {
+  top: 22%;
+  inset-inline-start: 46%;
+}
+.contact-layout {
+  position: relative;
+  z-index: 1;
+}
+.contact-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+.contact-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--brand-teal) 20%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand-white) 70%, transparent);
+  padding: 0.45rem 0.85rem;
+  color: var(--brand-petrol);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+.contact-trust-item svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--brand-teal);
+}
+.contact-form-panel {
+  transition:
+    box-shadow 400ms ease,
+    transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.contact-form-panel:focus-within {
+  box-shadow: 0 40px 90px -40px color-mix(in srgb, var(--brand-petrol) 45%, transparent);
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero-blob-one,
+  .page-hero-blob-two {
+    animation: none !important;
+  }
+  .contact-form-panel:focus-within {
+    transform: none;
+  }
+}

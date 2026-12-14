@@ -6,6 +6,8 @@ import { MessageCircle, Phone, Mail, CheckCircle2, Loader2 } from "lucide-react"
 import { supabase } from "@/integrations/supabase/client";
 import { SITE, whatsappLink } from "@/lib/site";
 import { Reveal } from "@/components/site/Reveal";
+import { Parallax } from "@/components/site/Parallax";
+import { SplitHeading } from "@/components/site/SplitHeading";
 import { useLang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/contact")({
@@ -89,12 +91,19 @@ function Contact() {
   }
 
   return (
-    <div className="contact-page">
+    <div className="contact-page contact-page-parallax">
+      <Parallax speed={0.4} className="hero-blob contact-blob-one" />
+      <Parallax speed={-0.3} className="hero-blob contact-blob-two" />
+      <Parallax speed={0.6} className="page-hero-ring contact-ring" />
       <div className="contact-layout">
         <Reveal className="contact-copy">
           <div className="page-heading">
             <span className="section-eyebrow">{t("צור קשר", "Contact")}</span>
-            <h1>{t("בואו נבנה את האתר שלכם", "Let’s build your website")}</h1>
+            <SplitHeading
+              immediate
+              as="h1"
+              text={t("בואו נבנה את האתר שלכם", "Let’s build your website")}
+            />
             <p>
               {t(
                 "השאירו פרטים ונחזור אליכם לשיחת ייעוץ ללא עלות. מעדיפים לדבר עכשיו? שלחו הודעה בוואטסאפ.",
@@ -116,6 +125,24 @@ function Contact() {
             <MessageCircle className="h-5 w-5" />{" "}
             {t("שלחו הודעה בוואטסאפ", "Message us on WhatsApp")}
           </a>
+          <div className="contact-trust">
+            {[
+              t("ייעוץ ראשון ללא עלות", "Free first consultation"),
+              t("מענה מהיר ואישי", "Fast, personal reply"),
+              t("ללא התחייבות", "No commitment"),
+            ].map((label, index) => (
+              <m.span
+                key={label}
+                className="contact-trust-item"
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 + index * 0.1, duration: 0.5 }}
+              >
+                <CheckCircle2 aria-hidden="true" />
+                {label}
+              </m.span>
+            ))}
+          </div>
           <div className="contact-details">
             <a href={`tel:${SITE.phoneDisplay.replaceAll("-", "")}`}>
               <Phone className="h-5 w-5" />

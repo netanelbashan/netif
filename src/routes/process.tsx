@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Reveal } from "@/components/site/Reveal";
+import { PageHero } from "@/components/site/PageHero";
+import { TimelineSteps } from "@/components/site/ProcessTimeline";
+import { Stats } from "@/components/site/Stats";
 import { CtaBand } from "@/components/site/CtaBand";
 import { useLang } from "@/lib/i18n";
-import { steps } from "@/lib/process";
 
 export const Route = createFileRoute("/process")({
   head: () => ({
@@ -28,33 +29,21 @@ function Process() {
   const { t } = useLang();
   return (
     <>
-      <section className="page-intro">
-        <Reveal className="page-heading">
-          <span className="section-eyebrow">{t("תהליך העבודה", "Our process")}</span>
-          <h1>{t("פשוט, שקוף ומהיר", "Simple, transparent and fast")}</h1>
-          <p>
-            {t(
-              "אתם תמיד יודעים איפה אנחנו עומדים ומה השלב הבא.",
-              "You always know where things stand and what comes next.",
-            )}
-          </p>
-        </Reveal>
+      <PageHero
+        eyebrow={t("תהליך העבודה", "Our process")}
+        title={t("פשוט, שקוף ומהיר", "Simple, transparent and fast")}
+        text={t(
+          "אתם תמיד יודעים איפה אנחנו עומדים ומה השלב הבא.",
+          "You always know where things stand and what comes next.",
+        )}
+        glyph="→"
+      />
+      <section className="page-content timeline-section process-timeline-page">
+        <div className="page-content-inner process-timeline-inner">
+          <TimelineSteps className="timeline-list-wide" />
+        </div>
       </section>
-      <section className="page-content">
-        <ol className="process-list">
-          {steps.map((step, index) => (
-            <li key={step.t} className="process-step">
-              <span className="process-number">{index + 1}</span>
-              <Reveal delay={index * 70}>
-                <div className="process-copy">
-                  <h2>{t(step.t, step.tEn)}</h2>
-                  <p>{t(step.d, step.dEn)}</p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Stats />
       <CtaBand />
     </>
   );

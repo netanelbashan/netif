@@ -2,6 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CtaBand } from "@/components/site/CtaBand";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
+import { PageHero } from "@/components/site/PageHero";
+import { Parallax } from "@/components/site/Parallax";
+import { SplitHeading } from "@/components/site/SplitHeading";
+import { TiltCard } from "@/components/site/TiltCard";
 import { projects } from "@/lib/projects";
 import { useLang } from "@/lib/i18n";
 
@@ -76,30 +80,31 @@ function Work() {
   const { t } = useLang();
   return (
     <>
-      <section className="page-intro">
-        <Reveal className="page-heading">
-          <span className="section-eyebrow">{t("העבודות שלנו", "Our work")}</span>
-          <h1>{t("סגנונות שאנחנו יודעים לבנות", "Styles we know how to build")}</h1>
-          <p>
-            {t(
-              "אתרים שבנינו, לצד קונספטים שממחישים את הסגנונות שאנחנו יודעים ליצור.",
-              "Websites we’ve built, alongside concepts showing the styles we can create.",
-            )}
-          </p>
-        </Reveal>
-      </section>
-      <section className="page-content">
+      <PageHero
+        eyebrow={t("העבודות שלנו", "Our work")}
+        title={t("סגנונות שאנחנו יודעים לבנות", "Styles we know how to build")}
+        text={t(
+          "אתרים שבנינו, לצד קונספטים שממחישים את הסגנונות שאנחנו יודעים ליצור.",
+          "Websites we’ve built, alongside concepts showing the styles we can create.",
+        )}
+        glyph="✦"
+      />
+      <section className="page-content page-content-parallax">
+        <Parallax speed={0.35} className="section-orb section-orb-rose" />
+        <Parallax speed={-0.25} className="section-orb section-orb-teal" />
         <div className="page-content-inner">
           <div className="work-grid">
             {projects.map((project, index) => (
-              <Reveal key={project.url} delay={index * 100}>
-                <ProjectCard project={project} />
+              <Reveal key={project.url} delay={(index % 2) * 100}>
+                <Parallax speed={index % 2 === 0 ? 0.04 : -0.06}>
+                  <ProjectCard project={project} />
+                </Parallax>
               </Reveal>
             ))}
           </div>
           <Reveal className="section-heading concepts-heading">
             <span className="section-eyebrow">{t("כיווני עיצוב", "Design directions")}</span>
-            <h2>{t("קונספטים לדוגמה", "Sample concepts")}</h2>
+            <SplitHeading text={t("קונספטים לדוגמה", "Sample concepts")} />
             <p>
               {t(
                 "הדמיות מקוריות שמציגות גישות עיצוב אפשריות למגוון תחומים.",
@@ -110,47 +115,53 @@ function Work() {
           <div className="work-grid">
             {concepts.map((concept, index) => (
               <Reveal key={concept.category} delay={(index % 2) * 90}>
-                <article className={`project-card ${concept.className}`}>
-                  <div className="project-visual" aria-hidden="true">
-                    <div className="project-browser">
-                      <div className="project-browser-bar">
-                        <i />
-                        <i />
-                        <i />
-                      </div>
-                      <div className="project-screen">
-                        <div className="project-nav">
-                          <span className="project-nav-mark">
-                            {t(concept.category, concept.categoryEn)}
-                          </span>
-                          <span className="project-nav-items">
-                            <span>{t("אודות", "About")}</span>
-                            <span>{t("השירותים", "Services")}</span>
-                            <span>{t("צור קשר", "Contact")}</span>
-                          </span>
+                <Parallax speed={index % 2 === 0 ? 0.04 : -0.06}>
+                  <TiltCard strength={5}>
+                    <article className={`project-card ${concept.className}`}>
+                      <div className="project-visual" aria-hidden="true">
+                        <div className="project-browser">
+                          <div className="project-browser-bar">
+                            <i />
+                            <i />
+                            <i />
+                          </div>
+                          <div className="project-screen">
+                            <div className="project-nav">
+                              <span className="project-nav-mark">
+                                {t(concept.category, concept.categoryEn)}
+                              </span>
+                              <span className="project-nav-items">
+                                <span>{t("אודות", "About")}</span>
+                                <span>{t("השירותים", "Services")}</span>
+                                <span>{t("צור קשר", "Contact")}</span>
+                              </span>
+                            </div>
+                            <div className="project-screen-copy">
+                              <p className="project-screen-title">
+                                {t(concept.title, concept.titleEn)}
+                              </p>
+                              <span className="project-screen-detail" />
+                              <span className="project-screen-action">
+                                <span>{t("לפרטים", "Details")}</span>
+                              </span>
+                            </div>
+                            <div className="project-screen-visual" />
+                          </div>
                         </div>
-                        <div className="project-screen-copy">
-                          <p className="project-screen-title">
+                      </div>
+                      <div className="project-caption">
+                        <div>
+                          <p>{t("קונספט לדוגמה", "Sample concept")}</p>
+                          <h3>{t(concept.category, concept.categoryEn)}</h3>
+                          <p className="project-caption-title">
                             {t(concept.title, concept.titleEn)}
                           </p>
-                          <span className="project-screen-detail" />
-                          <span className="project-screen-action">
-                            <span>{t("לפרטים", "Details")}</span>
-                          </span>
                         </div>
-                        <div className="project-screen-visual" />
+                        <span className="project-caption-index">0{index + 1}</span>
                       </div>
-                    </div>
-                  </div>
-                  <div className="project-caption">
-                    <div>
-                      <p>{t("קונספט לדוגמה", "Sample concept")}</p>
-                      <h3>{t(concept.category, concept.categoryEn)}</h3>
-                      <p className="project-caption-title">{t(concept.title, concept.titleEn)}</p>
-                    </div>
-                    <span className="project-caption-index">0{index + 1}</span>
-                  </div>
-                </article>
+                    </article>
+                  </TiltCard>
+                </Parallax>
               </Reveal>
             ))}
           </div>
