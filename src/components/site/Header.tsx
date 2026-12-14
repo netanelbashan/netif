@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { BrandMark } from "@/components/site/BrandMark";
 import { SITE } from "@/lib/site";
@@ -19,24 +19,9 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const { t } = useLang();
   const reduceMotion = useReducedMotion();
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
-
-  // Compact once the page moves; tuck away while reading down, return on the way up.
-  useMotionValueEvent(scrollY, "change", (current) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    setScrolled(current > 24);
-    setHidden(!open && current > 480 && current > previous + 4);
-    if (current < previous - 4) setHidden(false);
-  });
 
   return (
-    <header
-      className="site-header fixed inset-x-0 top-0 z-50"
-      data-scrolled={scrolled || undefined}
-      data-hidden={hidden || undefined}
-    >
+    <header className="site-header fixed inset-x-0 top-0 z-50">
       <div className="site-header-inner flex items-center justify-between">
         <Link
           to="/"
