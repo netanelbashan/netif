@@ -15,6 +15,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "@/components/site/Header";
 import { LanguageProvider, useLang } from "@/lib/i18n";
+import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
+import { ScrollProgress } from "@/components/site/ScrollProgress";
 
 function NotFoundComponent() {
   return (
@@ -139,11 +141,13 @@ function RootComponent() {
       <LazyMotion features={domAnimation}>
         <LanguageProvider>
           <SkipLink />
+          <ScrollProgress />
           <Header />
           <main id="main-content" tabIndex={-1}>
             <Outlet />
           </main>
           <Footer />
+          <FloatingWhatsApp />
         </LanguageProvider>
       </LazyMotion>
     </QueryClientProvider>

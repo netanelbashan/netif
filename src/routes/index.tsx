@@ -1,8 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowUpLeft, Check, MessageCircle } from "lucide-react";
-import { m, useReducedMotion, type Variants } from "motion/react";
+import { ArrowLeft, ArrowUpLeft, MessageCircle } from "lucide-react";
+import {
+  m,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type Variants,
+} from "motion/react";
+import { useRef } from "react";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Faq } from "@/components/site/Faq";
+import { HeroShowcase } from "@/components/site/HeroShowcase";
+import { Marquee } from "@/components/site/Marquee";
+import { Parallax } from "@/components/site/Parallax";
+import { ProcessTimeline } from "@/components/site/ProcessTimeline";
+import { SplitHeading } from "@/components/site/SplitHeading";
+import { StackedCards } from "@/components/site/StackedCards";
+import { Stats } from "@/components/site/Stats";
 import { Magnetic } from "@/components/site/Magnetic";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -88,6 +104,20 @@ const pathways = [
 function Index() {
   const { t } = useLang();
   const reduceMotion = useReducedMotion();
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const smoothHeroScroll = useSpring(heroScroll, { stiffness: 140, damping: 30, mass: 0.3 });
+  const copyY = useTransform(smoothHeroScroll, [0, 1], [0, 160]);
+  const copyOpacity = useTransform(smoothHeroScroll, [0, 0.75], [1, 0]);
+  const blobY1 = useTransform(smoothHeroScroll, [0, 1], [0, 260]);
+  const blobY2 = useTransform(smoothHeroScroll, [0, 1], [0, -180]);
+  const rawPointerX = useMotionValue(0);
+  const rawPointerY = useMotionValue(0);
+  const pointerX = useSpring(rawPointerX, { stiffness: 90, damping: 20, mass: 0.6 });
+  const pointerY = useSpring(rawPointerY, { stiffness: 90, damping: 20, mass: 0.6 });
   const heroCopyVariants: Variants = {
     hidden: {},
     visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.11, delayChildren: 0.12 } },
@@ -112,26 +142,40 @@ function Index() {
   return (
     <>
       <section
+        ref={heroRef}
         className="home-hero"
         onPointerMove={(event) => {
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          if (reduceMotion || event.pointerType !== "mouse") return;
           const bounds = event.currentTarget.getBoundingClientRect();
-          event.currentTarget.style.setProperty(
-            "--pointer-x",
-            `${((event.clientX - bounds.left) / bounds.width) * 100}%`,
-          );
-          event.currentTarget.style.setProperty(
-            "--pointer-y",
-            `${((event.clientY - bounds.top) / bounds.height) * 100}%`,
-          );
+          const px = (event.clientX - bounds.left) / bounds.width;
+          const py = (event.clientY - bounds.top) / bounds.height;
+          event.currentTarget.style.setProperty("--pointer-x", `${px * 100}%`);
+          event.currentTarget.style.setProperty("--pointer-y", `${py * 100}%`);
+          rawPointerX.set(px * 2 - 1);
+          rawPointerY.set(py * 2 - 1);
+        }}
+        onPointerLeave={() => {
+          rawPointerX.set(0);
+          rawPointerY.set(0);
         }}
       >
+        <m.span
+          className="hero-blob hero-blob-one"
+          aria-hidden="true"
+          style={reduceMotion ? {} : { y: blobY1 }}
+        />
+        <m.span
+          className="hero-blob hero-blob-two"
+          aria-hidden="true"
+          style={reduceMotion ? {} : { y: blobY2 }}
+        />
         <div className="home-hero-inner">
           <m.div
             className="home-hero-copy"
             variants={heroCopyVariants}
             initial={reduceMotion ? false : "hidden"}
             animate="visible"
+            style={reduceMotion ? {} : { y: copyY, opacity: copyOpacity }}
           >
             <m.span className="home-kicker" variants={heroItemVariants}>
               {t(
@@ -171,109 +215,28 @@ function Index() {
               </a>
             </m.div>
           </m.div>
-          <m.div
-            className="hero-showcase"
-            aria-hidden="true"
-            initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.9, delay: reduceMotion ? 0 : 0.28, ease: [0.2, 0.7, 0.2, 1] }}
-          >
-            <div className="hero-orbit hero-orbit-one" />
-            <div className="hero-orbit hero-orbit-two" />
-            <div className="hero-browser">
-              <div className="hero-browser-bar">
-                <span className="hero-browser-dots">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span className="hero-browser-address">
-                  <span /> bashan.digital
-                </span>
-                <span className="hero-browser-menu">···</span>
-              </div>
-              <div className="hero-site-preview">
-                <div className="preview-nav">
-                  <span className="preview-brand">
-                    <span /> studio / 01
-                  </span>
-                  <span className="preview-nav-links">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span className="preview-nav-cta" />
-                </div>
-                <div className="preview-content">
-                  <span className="preview-kicker">
-                    <i /> BUILT FOR WHAT’S NEXT
-                  </span>
-                  <span className="preview-headline">
-                    A better
-                    <br />
-                    <b>kind of digital.</b>
-                  </span>
-                  <span className="preview-description">
-                    <i />
-                    <i />
-                  </span>
-                  <span className="preview-button">
-                    Explore the studio <span>↗</span>
-                  </span>
-                </div>
-                <div className="preview-art">
-                  <div className="preview-art-ring" />
-                  <div className="preview-art-sphere" />
-                  <span className="preview-art-star">✳</span>
-                </div>
-                <div className="preview-footer">
-                  <span>STRATEGY — DESIGN — DEVELOPMENT</span>
-                  <span>SCROLL TO EXPLORE ↓</span>
-                </div>
-              </div>
-            </div>
-            <div className="hero-phone">
-              <div className="phone-speaker" />
-              <div className="phone-preview">
-                <span className="phone-preview-mark" />
-                <span className="phone-preview-overline">YOUR NEXT CHAPTER</span>
-                <span className="phone-preview-title">
-                  Made to
-                  <br />
-                  move you.
-                </span>
-                <span className="phone-preview-line" />
-                <span className="phone-preview-art" />
-                <span className="phone-preview-button">
-                  Let’s talk <b>↗</b>
-                </span>
-              </div>
-            </div>
-            <div className="hero-proof-card">
-              <span className="proof-icon">
-                <Check />
-              </span>
-              <span>
-                <b>{t("נבנה במיוחד בשבילכם", "Built just for you")}</b>
-                <small>{t("בעיצוב שנבנה סביב העסק שלכם", "Designed around your business")}</small>
-              </span>
-            </div>
-            <div className="hero-showcase-label">
-              <span>01</span> DESIGN THAT MEANS BUSINESS
-            </div>
-          </m.div>
+          <HeroShowcase scroll={smoothHeroScroll} pointerX={pointerX} pointerY={pointerY} />
         </div>
         <p className="home-hero-note">
           {t("מדויקים לפרטים, מהירים לעסק", "Precise in detail, fast for business")}
         </p>
+        <a
+          href="#selected-work"
+          className="hero-scroll-cue"
+          aria-label={t("גללו לעבודות", "Scroll to work")}
+        >
+          <span className="hero-scroll-cue-wheel" />
+        </a>
       </section>
+      <Marquee />
 
-      <section className="home-section home-projects-section">
+      <section id="selected-work" className="home-section home-projects-section">
+        <Parallax speed={0.3} className="section-orb section-orb-rose" />
         <div className="section-shell">
           <div className="home-projects-intro">
             <Reveal className="section-heading">
               <span className="section-eyebrow">{t("עבודות נבחרות", "Selected work")}</span>
-              <h2>{t("אתרים שבנינו", "Websites we’ve built")}</h2>
+              <SplitHeading text={t("אתרים שבנינו", "Websites we’ve built")} />
               <p>
                 {t(
                   "הצצה לאתרים אמיתיים שיצרנו עבור לקוחות.",
@@ -296,31 +259,31 @@ function Index() {
       </section>
       <WebsiteShowcase />
 
-      <section className="home-section">
-        <div className="section-shell">
-          <Reveal className="section-heading">
-            <span className="section-eyebrow">{t("למה לבחור בנו", "Why choose us")}</span>
-            <h2>{t("אתר שעובד קשה כמוכם", "A website that works as hard as you do")}</h2>
-            <p>
-              {t(
-                "כל אתר נבנה סביב מטרה אחת: להביא לכם יותר פניות מלקוחות.",
-                "Every site is built around one goal: bringing you more customer inquiries.",
-              )}
-            </p>
-          </Reveal>
-          <div className="reason-list">
-            {reasons.map((reason, index) => (
-              <Reveal key={reason.title} delay={index * 80}>
-                <article className="reason-item">
-                  <span className="reason-index">0{index + 1}</span>
-                  <h3>{t(reason.title, reason.titleEn)}</h3>
-                  <p>{t(reason.text, reason.textEn)}</p>
-                </article>
-              </Reveal>
-            ))}
+      <Stats />
+
+      <section className="home-section why-section">
+        <div className="section-shell why-layout">
+          <div className="why-intro">
+            <Reveal>
+              <span className="section-eyebrow">{t("למה לבחור בנו", "Why choose us")}</span>
+            </Reveal>
+            <SplitHeading
+              text={t("אתר שעובד קשה כמוכם", "A website that works as hard as you do")}
+            />
+            <Reveal>
+              <p>
+                {t(
+                  "כל אתר נבנה סביב מטרה אחת: להביא לכם יותר פניות מלקוחות.",
+                  "Every site is built around one goal: bringing you more customer inquiries.",
+                )}
+              </p>
+            </Reveal>
           </div>
+          <StackedCards items={reasons} />
         </div>
       </section>
+
+      <ProcessTimeline />
 
       <section className="home-section home-links-section">
         <div className="section-shell">
@@ -328,7 +291,9 @@ function Index() {
             <span className="section-eyebrow">
               {t("נעים להכיר, אנחנו בשן דיגיטל", "Nice to meet you, we’re Bashan Digital")}
             </span>
-            <h2>{t("מהרעיון הראשון ועד לאתר באוויר", "From first idea to a live website")}</h2>
+            <SplitHeading
+              text={t("מהרעיון הראשון ועד לאתר באוויר", "From first idea to a live website")}
+            />
             <p>
               {t(
                 "פתרון דיגיטלי שמתאים למותג שלכם, לקהל שלכם ולמטרות של העסק.",
@@ -338,12 +303,20 @@ function Index() {
           </Reveal>
           <div className="home-link-grid">
             {pathways.map((item, index) => (
-              <Link key={item.to} to={item.to} className="home-link">
-                <span className="home-link-index">0{index + 1}</span>
-                <ArrowUpLeft className="home-link-arrow flip-ltr h-5 w-5" aria-hidden="true" />
-                <h3>{t(item.title, item.titleEn)}</h3>
-                <p>{t(item.text, item.textEn)}</p>
-              </Link>
+              <m.div
+                key={item.to}
+                initial={reduceMotion ? false : { opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.7, delay: index * 0.12, ease: [0.2, 0.7, 0.2, 1] }}
+              >
+                <Link to={item.to} className="home-link">
+                  <span className="home-link-index">0{index + 1}</span>
+                  <ArrowUpLeft className="home-link-arrow flip-ltr h-5 w-5" aria-hidden="true" />
+                  <h3>{t(item.title, item.titleEn)}</h3>
+                  <p>{t(item.text, item.textEn)}</p>
+                </Link>
+              </m.div>
             ))}
           </div>
         </div>
