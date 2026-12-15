@@ -1,4 +1,5 @@
-import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { m, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useRef } from "react";
 import { useLang } from "@/lib/i18n";
 

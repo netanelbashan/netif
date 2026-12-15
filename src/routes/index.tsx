@@ -1,14 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpLeft, MessageCircle } from "lucide-react";
-import {
-  m,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type Variants,
-} from "motion/react";
+import { m, useMotionValue, useScroll, useSpring, useTransform, type Variants } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useRef } from "react";
 import { CtaBand } from "@/components/site/CtaBand";
 import { Faq } from "@/components/site/Faq";
@@ -20,10 +13,9 @@ import { SplitHeading } from "@/components/site/SplitHeading";
 import { StackedCards } from "@/components/site/StackedCards";
 import { Stats } from "@/components/site/Stats";
 import { Magnetic } from "@/components/site/Magnetic";
-import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { WebsiteShowcase } from "@/components/site/WebsiteShowcase";
-import { projects } from "@/lib/projects";
+import { WorkShowcase } from "@/components/site/WorkShowcase";
 import { useLang } from "@/lib/i18n";
 import { whatsappLink } from "@/lib/site";
 
@@ -230,7 +222,7 @@ function Index() {
       </section>
       <Marquee />
 
-      <section id="selected-work" className="home-section home-projects-section">
+      <section id="selected-work" className="home-section home-projects-section work-section">
         <Parallax speed={0.3} className="section-orb section-orb-rose" />
         <div className="section-shell">
           <div className="home-projects-intro">
@@ -248,14 +240,8 @@ function Index() {
               {t("לכל העבודות", "All work")} <ArrowLeft className="flip-ltr h-4 w-4" />
             </Link>
           </div>
-          <div className="home-project-grid">
-            {projects.map((project, index) => (
-              <Reveal key={project.url} delay={index * 100}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
         </div>
+        <WorkShowcase />
       </section>
       <WebsiteShowcase />
 

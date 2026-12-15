@@ -1,4 +1,5 @@
-import { m, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { m, useTransform, type MotionValue } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { useLang } from "@/lib/i18n";

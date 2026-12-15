@@ -1,4 +1,5 @@
-import { m, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
+import { m, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useLang } from "@/lib/i18n";
 
 const words = [

@@ -1,4 +1,5 @@
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { animate, useInView } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useEffect, useRef, useState } from "react";
 import { Parallax } from "@/components/site/Parallax";
 import { useLang } from "@/lib/i18n";

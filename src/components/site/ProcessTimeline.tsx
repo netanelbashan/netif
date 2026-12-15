@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { m, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { m, useScroll, useSpring } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useRef } from "react";
 import { Reveal } from "@/components/site/Reveal";
 import { SplitHeading } from "@/components/site/SplitHeading";

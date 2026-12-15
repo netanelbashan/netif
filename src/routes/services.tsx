@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Building2, MousePointerClick, Palette, ShoppingBag, Check } from "lucide-react";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Marquee } from "@/components/site/Marquee";
 import { PageHero } from "@/components/site/PageHero";
 import { Parallax } from "@/components/site/Parallax";

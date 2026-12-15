@@ -1,4 +1,5 @@
-import { AnimatePresence, m, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { AnimatePresence, m, useMotionValueEvent, useScroll } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { useLang } from "@/lib/i18n";

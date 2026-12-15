@@ -1,12 +1,5 @@
-import {
-  m,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type Variants,
-} from "motion/react";
+import { m, useMotionValue, useScroll, useSpring, useTransform, type Variants } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useRef, type ReactNode } from "react";
 import { SplitHeading } from "@/components/site/SplitHeading";
 

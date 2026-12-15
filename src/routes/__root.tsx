@@ -9,7 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { LazyMotion, domAnimation } from "motion/react";
+import { LazyMotion, MotionConfig, domAnimation } from "motion/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -139,16 +139,18 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <LazyMotion features={domAnimation}>
-        <LanguageProvider>
-          <SkipLink />
-          <ScrollProgress />
-          <Header />
-          <main id="main-content" tabIndex={-1}>
-            <Outlet />
-          </main>
-          <Footer />
-          <FloatingWhatsApp />
-        </LanguageProvider>
+        <MotionConfig reducedMotion="user">
+          <LanguageProvider>
+            <SkipLink />
+            <ScrollProgress />
+            <Header />
+            <main id="main-content" tabIndex={-1}>
+              <Outlet />
+            </main>
+            <Footer />
+            <FloatingWhatsApp />
+          </LanguageProvider>
+        </MotionConfig>
       </LazyMotion>
     </QueryClientProvider>
   );

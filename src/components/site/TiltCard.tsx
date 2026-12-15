@@ -1,4 +1,5 @@
-import { m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { m, useMotionValue, useSpring } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import type { PointerEvent, ReactNode } from "react";
 
 /** Tilts toward the pointer and lights a soft spotlight where the cursor is. */

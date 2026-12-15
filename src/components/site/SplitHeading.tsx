@@ -1,4 +1,5 @@
-import { m, useReducedMotion, type Variants } from "motion/react";
+import { m, type Variants } from "motion/react";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { createElement, Fragment } from "react";
 
 const container: Variants = {

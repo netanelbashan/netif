@@ -1,74 +1,70 @@
-import { m, useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import type { PointerEvent } from "react";
+import { ArrowUpLeft } from "lucide-react";
+import type { CSSProperties } from "react";
 import { useLang } from "@/lib/i18n";
+import {
+  DESKTOP_RATIO,
+  MOBILE_RATIO,
+  displayUrl,
+  panDistance,
+  type Project,
+  type Shot,
+} from "@/lib/projects";
 
-type Project = {
-  name: string;
-  type: string;
-  typeEn: string;
-  nameEn: string;
-  url: string;
-  img: string;
-};
-
-export function ProjectCard({ project }: { project: Project }) {
-  const { t } = useLang();
-  const reduceMotion = useReducedMotion();
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-  const springX = useSpring(rotateX, { stiffness: 180, damping: 22, mass: 0.5 });
-  const springY = useSpring(rotateY, { stiffness: 180, damping: 22, mass: 0.5 });
-
-  function tilt(event: PointerEvent<HTMLAnchorElement>) {
-    if (reduceMotion || event.pointerType !== "mouse") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    rotateX.set(((bounds.top + bounds.height / 2 - event.clientY) / bounds.height) * 5);
-    rotateY.set(((event.clientX - bounds.left - bounds.width / 2) / bounds.width) * 5);
-  }
-
-  function resetTilt() {
-    rotateX.set(0);
-    rotateY.set(0);
-  }
-
+function Capture({ shot, screenRatio }: { shot: Shot; screenRatio: number }) {
   return (
-    <m.a
+    <img
+      src={shot.src}
+      alt=""
+      width={1000}
+      height={Math.round(1000 * shot.ratio)}
+      loading="lazy"
+      decoding="async"
+      className="work-shot"
+      style={{ "--pan": `${-panDistance(shot, screenRatio)}%` } as CSSProperties}
+    />
+  );
+}
+
+/** A project in its own colours; the site inside the screens scrolls on hover or when `active`. */
+export function ProjectCard({ project, active = false }: { project: Project; active?: boolean }) {
+  const { t } = useLang();
+  return (
+    <a
       href={project.url}
       target="_blank"
       rel="noreferrer"
-      className="project-card project-live-card"
+      className="work-card"
+      data-active={active || undefined}
       aria-label={`${t("לצפייה באתר", "View website")}: ${t(project.name, project.nameEn)}`}
-      style={reduceMotion ? {} : { rotateX: springX, rotateY: springY, transformPerspective: 1100 }}
-      onPointerMove={tilt}
-      onPointerLeave={resetTilt}
+      style={{ "--world": project.world, "--world-ink": project.ink } as CSSProperties}
     >
-      <div className="project-visual project-live-visual">
-        <div className="project-laptop">
-          <div className="project-laptop-display">
-            <div className="project-browser project-live-window">
-              <div className="project-browser-bar">
-                <i />
-                <i />
-                <i />
-              </div>
-              <img
-                src={project.img}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="project-live-image"
-              />
-            </div>
+      <div className="work-card-stage" aria-hidden="true">
+        <div className="work-browser">
+          <div className="work-browser-bar">
+            <span className="work-browser-dots" />
+            <span className="work-browser-url" dir="ltr">
+              {displayUrl(project.url)}
+            </span>
           </div>
-          <div className="project-laptop-base" aria-hidden="true" />
+          <div className="work-screen">
+            <Capture shot={project.desktop} screenRatio={DESKTOP_RATIO} />
+          </div>
+        </div>
+        <div className="work-phone">
+          <div className="work-phone-screen">
+            <Capture shot={project.mobile} screenRatio={MOBILE_RATIO} />
+          </div>
         </div>
       </div>
-      <div className="project-caption">
+      <div className="work-card-caption">
         <div>
-          <p>{t(project.type, project.typeEn)}</p>
-          <h2>{t(project.name, project.nameEn)}</h2>
+          <p className="work-type">{t(project.type, project.typeEn)}</p>
+          <h3>{t(project.name, project.nameEn)}</h3>
         </div>
+        <span className="work-card-arrow" aria-hidden="true">
+          <ArrowUpLeft className="flip-ltr" />
+        </span>
       </div>
-    </m.a>
+    </a>
   );
 }

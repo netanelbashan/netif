@@ -93,12 +93,10 @@ function Work() {
         <Parallax speed={0.35} className="section-orb section-orb-rose" />
         <Parallax speed={-0.25} className="section-orb section-orb-teal" />
         <div className="page-content-inner">
-          <div className="work-grid">
+          <div className="work-case-grid">
             {projects.map((project, index) => (
               <Reveal key={project.url} delay={(index % 2) * 100}>
-                <Parallax speed={index % 2 === 0 ? 0.04 : -0.06}>
-                  <ProjectCard project={project} />
-                </Parallax>
+                <ProjectCard project={project} />
               </Reveal>
             ))}
           </div>
