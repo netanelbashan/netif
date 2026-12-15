@@ -1,3 +1,6 @@
+import studioOrDesktop from "@/assets/work/studio-or-photography-desktop.webp.asset.json";
+import studioOrMobile from "@/assets/work/studio-or-photography-mobile.webp.asset.json";
+
 /** A long page capture. `ratio` is its height divided by its width. */
 export type Shot = { src: string; ratio: number };
 
@@ -21,6 +24,11 @@ export type Project = {
 
 const shot = (file: string, width: number, height: number): Shot => ({
   src: `/images/work/${file}.webp`,
+  ratio: height / width,
+});
+
+const assetShot = (asset: { url: string }, width: number, height: number): Shot => ({
+  src: asset.url,
   ratio: height / width,
 });
 
@@ -56,6 +64,22 @@ export const projects: Project[] = [
     mobile: shot("nayha-mobile", 440, 2076),
     world: "#b9d2df",
     ink: "#17353f",
+  },
+  {
+    name: "סטודיו אור",
+    short: "סטודיו אור",
+    type: "אתר תדמית לצלם",
+    text: "פורטפוליו צילום אמנותי עם גלריות נופים, פורטרטים, משפחה ואירועים, חבילות צילום ופנייה לתיאום.",
+    nameEn: "Studio Or",
+    shortEn: "Studio Or",
+    typeEn: "Photographer portfolio website",
+    textEn:
+      "An artistic photography portfolio with nature, portrait, family and event galleries, session packages and an easy way to get in touch.",
+    url: "https://netanelbashan.github.io/photographycheck1/",
+    desktop: assetShot(studioOrDesktop, 1280, 10623),
+    mobile: assetShot(studioOrMobile, 373, 16000),
+    world: "#202827",
+    ink: "#f5efe5",
   },
 ];
 
